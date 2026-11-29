@@ -1,13 +1,13 @@
 # CẬP NHẬT TIẾN ĐỘ HỆ THỐNG - V-EVAL CAPSTONE SYSTEM REPO
 
-## [29/11/2026] - Sửa Đề Thi Thử V-ACT 120 Câu Bị Fallback 10 Câu + Toàn Màn Hình Không Scroll & Mở Ngay UI Sau Vi Phạm Lần 3
+## [29/11/2026] - Thiết Kế Lại UI Lịch Sử Thi Thử V-ACT, Sửa Đề 120 Câu, Toàn Màn Hình Zero-Scroll & Mở Ngay UI Sau Vi Phạm Lần 3
 
-- **V-Eval-Content_Service**:
-  - Sửa `GetMilestoneQuiz` trong [ContentGrpcService.cs](./All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Services/ContentGrpcService.cs) qua [MilestoneQuizHelper.cs](./All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Common/Helpers/MilestoneQuizHelper.cs): dùng `ParseNonEmptyGuid` để `Guid.Empty` đi đúng nhánh tải đề thi theo `ExamId` (thay vì rơi nhầm vào nhánh `SkillId` rồi trả về 0 câu), giữ đúng thứ tự `QuestionOrder` (`1..120`) và trả đúng `exam.DurationMinutes` (`150` phút).
-  - Kiểm thử mới nhất: `dotnet test --no-restore` đạt **33/33 Passed**; `V-Eval-Content_Service.API` build **0 lỗi**.
-- **V-Eval-Practice_Service**:
-  - Cập nhật [StartMockExamCommandHandler.cs](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/MockExams/Commands/StartMockExam/StartMockExamCommandHandler.cs) & [StartMockExamDtos.cs](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/MockExams/DTOs/StartMockExamDtos.cs): gọi `GetMilestoneQuizReadOnlyAsync`, truyền `PassageTitle`/`PassageContent`, bỏ fallback 10 câu giả (`GenerateFallbackMockQuestions`) và tự đồng bộ phiên cũ lưu nhầm 10 câu sang `questions.Count` thật.
-  - Kiểm thử mới nhất: `dotnet test --no-restore` đạt **49/49 Passed**; `V-Eval-Practice_Service.API` build **0 cảnh báo, 0 lỗi**.
 - **V-Eval-Web_Client**:
-  - Sửa toàn màn hình phòng thi thử V-ACT (`createPortal`, quyền Camera trước `requestFullscreen`, layout `flex-1 min-h-0` không scroll, gắn Camera vào `sidebarFooter`) và hiện ngay UI khóa bài ở lần vi phạm 3/3 (`buildLockedViolationResult`) với `submit` chạy ngầm.
-  - Kiểm thử mới nhất: `node --test tests/*.test.js` đạt **124/124 Passed**; `npm run build` hoàn tất trong **1.62s** (`0` lỗi).
+  - Thiết kế lại UI *Lịch sử làm bài ➔ Thi thử* với [MockExamHistoryTab.jsx](./All%20Services/V-Eval-Web_Client/src/components/diagnostic/MockExamHistoryTab.jsx), [StudentHistoryPage.jsx](./All%20Services/V-Eval-Web_Client/src/components/diagnostic/StudentHistoryPage.jsx), [AttemptAnswerReviewList.jsx](./All%20Services/V-Eval-Web_Client/src/components/common/AttemptAnswerReviewList.jsx) và [mockExam.js](./All%20Services/V-Eval-Web_Client/src/utils/mockExam.js): đồng bộ local + Backend (`mergeMockHistoryRecords`), thêm KPI & Hero Summary Banner, khử trùng lặp đáp án (`dedupeReviewQuestions`), sửa tràn ngang cụm câu hỏi và hiển thị `passageContent`.
+  - Hoàn thiện phòng thi thử V-ACT toàn màn hình không scroll và mở ngay UI khi thoát lần 3 (`MockAssessmentPage.jsx`, `ExamRoom.jsx`).
+  - Kiểm thử mới nhất: `node --test tests/*.test.js` đạt **127/127 Passed**; `npm run build` hoàn tất trong **2.08s** (`0` lỗi).
+- **V-Eval-Practice_Service**:
+  - Nạp đủ đề thi thử 120 câu qua `GetMilestoneQuizReadOnlyAsync`, bỏ fallback 10 câu giả, tự chữa lành phiên cũ, thêm `DeduplicateAnswers` trong [GetMockExamDetailQueryHandler.cs](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/MockExams/Queries/GetMockExamDetail/GetMockExamDetailQueryHandler.cs) và trả `PassageTitle`/`PassageContent`.
+  - Kiểm thử mới nhất: `dotnet test --no-restore` đạt **50/50 Passed**; `V-Eval-Practice_Service.API` build **0 lỗi, 0 cảnh báo**.
+- **V-Eval-Content_Service**:
+  - Sửa `GetMilestoneQuiz` tránh bẫy `Guid.Empty`, giữ đúng thứ tự `QuestionOrder` (`1..120`) và thời lượng thật `exam.DurationMinutes`. `dotnet test --no-restore` đạt **33/33 Passed**; build **0 lỗi**.
