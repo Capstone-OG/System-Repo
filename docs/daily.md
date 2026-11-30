@@ -31,3 +31,9 @@
 - Cập nhật DB khóa câu hỏi bị gắn cờ (`is_flagged`/`flag_reason`/`flagged_at`) và lưu trạng thái Pha Preview (`preview_submission_json`).
 - Tinh giản Sidebar, Navbar, Footer, Khung chương trình (full-view không cuộn lồng, bo góc `10px`, bỏ nhãn Bloom, tự mở Lý thuyết trọng tâm).
 - Vào thẳng Full Studio (`CurriculumStudioEditor`), tự thu gọn sidebar khi mở Studio, và tích hợp MathLive WYSIWYG (thanh công thức cố định, đồng bộ màu V-Eval, nút đóng bàn phím nổi).
+
+## [30/11/2026]
+- **Làm sạch Supabase & Đồng bộ 1:1 `SQL.sql` và `V_Eval_ERD.drawio` (58/58 bảng)**:
+  - Xóa 9 bảng legacy 0 dòng trên Supabase (`practice.*` & `public.*`), giữ nguyên 2 bảng `__EFMigrationsHistory` đang được EF Core sử dụng.
+  - Cập nhật [SQL.sql](./SQL/SQL.sql): bổ sung `pgvector`, schema `v_eval_ai`, 13 bảng còn thiếu, đồng bộ 16 bảng lệch cột và loại bỏ 9 bảng thừa ngoài phạm vi OS-01 → kiểm chứng tự động đạt **58/58 bảng khớp 1:1 với Live Supabase (0 lệch cột)**.
+  - Đồng bộ trang `Logical` và `Physical` trong [V_Eval_ERD.drawio](./SQL/V_Eval_ERD.drawio) khớp 100% với `SQL.sql` (`58` bảng, `96` liên kết, `0` dangling edges), giữ nguyên trang `Conceptual` tổng quát.
