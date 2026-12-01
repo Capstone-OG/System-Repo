@@ -1,12 +1,10 @@
 # CẬP NHẬT TIẾN ĐỘ HỆ THỐNG - V-EVAL CAPSTONE SYSTEM REPO
 
-## [29/11/2026] - Sửa Triệt Để Lỗi Phân Loại Miền `GENERAL`, Đồng Bộ Tiêu Đề Nhóm Vi Mô Cũ & Hiển Thị Heatmap Trung Thực Cho Mọi Tài Khoản
-## [29/11/2026] - Tinh Gọn Trang Học Phí & Thiết Kế Lại Biên Lai Điện Tử
+## [01/12/2026] - Hoàn Thiện ERD 3 Tầng Không Chồng Chéo & Ngăn 9 Bảng Legacy Tự Sinh Lại Trên Supabase
 
-- **V-Eval-Content_Service**: Loại bỏ fallback cứng `return "DOM_MATH"` trong `SubjectTaxonomyHelper.cs`, `ContentGrpcService.cs` và `GetDiagnosticTestQuery.cs`; suy luận miền động từ tên môn/chương/kỹ năng (ngăn kỹ năng `Ngữ văn · Cấu trúc câu` thuộc `GENERAL` bị gán nhầm `DOM_MATH`). `dotnet test --no-restore` đạt **22/22 Passed**.
-- **V-Eval-Practice_Service**: Cập nhật `MicroGroupDomainHelper.cs` (bỏ từ khóa con `"hóa"` gây nhận nhầm `"tối ưu hóa"`, ưu tiên `SubjectName`, tự dựng lại `GroupName`/`FocusArea` cho nhóm lưu cũ bị lệch môn) và cập nhật `ClassHeatmapAggregatorService.cs` + `GetClassHeatmapQueryHandler.cs` + `ClassHeatmapRepository.cs` (bỏ nhồi điểm giả `0.10`, bổ sung `LearningProfiles`, lọc miền theo `SkillsTree`, tách key cache `heatmap:v2:`). `dotnet test --no-restore` đạt **35/35 Passed**.
-- **V-Eval-Web_Client**: Cập nhật `TeacherDashboardView.jsx` (hiển thị `—` cho ô chưa có dữ liệu thay vì `0%`, fallback nhận diện miền từ `specialty`/tên lớp cho mọi tài khoản GV) và `ClassMicroGroupsModal.jsx` (cảnh báo khi sĩ số nhóm lưu cũ lệch sĩ số lớp). `node --test tests/*.test.js` đạt **115/115 Passed**; `npm run build` đạt **0 lỗi (4.03s)**.
-- **V-Eval-Web_Client**: Tinh gọn giao diện `TuitionPaymentView.jsx`, loại bỏ tên cổng `PayOS`, mã nội bộ và thuật ngữ chuyên ngành, cân đối lại thẻ đợt học, thanh lịch 2 cột full-width và thiết kế lại modal biên lai điện tử dạng tờ giấy có đường cắt khoét cung. `node --test tests/*.test.js` pass **121/121**, `npm run build` đạt 0 lỗi (`1.79s`).
-- **V-Eval-Web_Client & Học liệu chuẩn SGK GDPT 2018 (`v_eval_content."Materials"`)**:
-  - Gỡ bỏ hoàn toàn hardcode fallback (`getDefaultLessonTheory`, `GDPT_PRESETS`, `getSavedTextbookData`) trong [PlarNodeStudioPanel.jsx](./All%20Services/V-Eval-Web_Client/src/components/roadmap/PlarNodeStudioPanel.jsx) (`npm run build` pass `0` lỗi).
-  - Biên soạn trực tiếp nội dung chuẩn SGK GDPT 2018 và nạp lên Supabase cho toàn bộ **276 chặng thiếu** (`42` chặng trống gồm 38 GDKT & PL + 4 Toán Logic/Số liệu; `29` chặng bị Checklist ở Tab 2; `205` chặng chỉ có Tab 1), đưa toàn bộ **949/949 chặng lộ trình** trên cả 9 môn đạt **100% đủ 3 tab dữ liệu thật trong DB**.
+- **Tài liệu ERD ([V_Eval_ERD.drawio](./docs/SQL/V_Eval_ERD.drawio))**:
+  - Cập nhật trang `Conceptual` đồng nhất OS-01 & phân hệ AI (`v_eval_ai`): bỏ `Aspiration`, bổ sung `AIKnowledge` & `AITutorSession` kèm 4 liên kết chuẩn (`22` thực thể, `41` dây, `0` dây chéo/đè bảng).
+  - Thiết kế lại bố cục gom cụm cha–con trên trang `Physical` với hành lang `270px`, khoảng cách dây `30px` và vòng cung nhảy `jumpStyle=arc` (`58/58` bảng khớp 1:1 [SQL.sql](./docs/SQL/SQL.sql), `0` dây đè bảng, `0` dây chéo, `0` dây trùng dây, chỉ còn `3` điểm cắt vuông góc).
+- **V-Eval-Practice_Service & V-Eval-Ai_Engine + Supabase**:
+  - Gỡ 9 lệnh startup auto-DDL legacy trong [Program.cs](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Program.cs) và [main.py](./All%20Services/V-Eval-Ai_Engine/rag-service/main.py), đồng thời cập nhật `/health` của AI Engine sang đọc `v_eval_ai."KnowledgeSources"` & `v_eval_ai."KnowledgeVectorChunks"`.
+  - Xóa sạch 9 bảng legacy `0` dòng trên Supabase → Live DB hiện khớp **58/58 bảng nghiệp vụ 1:1** với `SQL.sql` và `V_Eval_ERD.drawio`.
