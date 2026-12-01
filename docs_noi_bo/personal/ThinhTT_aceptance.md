@@ -733,18 +733,18 @@ public class TutorSession
 
 ## 2. PHÂN HỆ V-EVAL CONTENT SERVICE (CURRICULUM & ADAPTIVE QUIZ)
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
 <summary>CreateQuizExamCommandHandler.cs</summary>
 
 **Đường dẫn mã nguồn**: [All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Commands/CreateQuizExam/CreateQuizExamCommandHandler.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Commands/CreateQuizExam/CreateQuizExamCommandHandler.cs)
 
-#### 1. Bài toán Nghiệp vụ
-- **Mục tiêu**: Tự động tạo một phiếu bài tập thích ứng (Adaptive Quiz Worksheet) gồm 5–10 câu hỏi nhắm thẳng vào các kỹ năng yếu chung (`CommonWeakSkillIds`) của nhóm học sinh.
-- **Quy tắc nghiệp vụ**:
-  - Truy vấn ngân hàng câu hỏi theo danh sách `SkillIds`.
-  - Phân bổ câu hỏi theo tỷ lệ chuẩn ma trận Bloom: Nhận biết (30%), Thông hiểu (40%), Vận dụng (30%).
-  - Đóng gói thành đề thi mới và lưu vào bảng `MockExams`.
+#### 1. Bài toán Nghiệp vụ & Luồng gọi từ Frontend
+- **Mục tiêu**: Tự động đóng gói phiếu bài tập thích ứng (Adaptive Quiz Worksheet) gồm 5–10 câu hỏi nhắm thẳng vào các kỹ năng yếu chung (`CommonWeakSkillIds`) của nhóm học sinh, lưu vào bảng `MockExams` với `ExamCategory = "QUIZ"`, `IsPublished = true`, thời lượng `Math.Max(10, số_câu * 2)` phút.
+- **2 điểm kích hoạt trên Frontend**:
+  1. Nút **Giao Phiếu Bài Tập Vi Mô** trong `ClassMicroGroupsModal.jsx` -> gọi `Practice_Service` (`AssignGroupWorksheet`) -> gọi HTTP nội bộ sang `POST /api/content/exams/quiz`.
+  2. Nút tạo bài tập nhanh từ cây chương trình trong `CurriculumExplorerView.jsx` (`contentService.createAdaptiveQuiz`).
+- **Quy tắc lọc & Fallback**: Ưu tiên lọc câu hỏi theo dải Bloom (`MinBloomLevel..MaxBloomLevel`); nếu không đủ `QuestionCount` thì tự fallback mở rộng ra toàn bộ câu hỏi của kỹ năng đó rồi trộn ngẫu nhiên (shuffle).
 
 #### 2. Hàm chính & Đoạn code đáp ứng nghiệp vụ
 | Hàm chính | Công dụng cốt lõi |
@@ -775,23 +775,25 @@ public async Task<Result<QuizExamResponseDto>> Handle(CreateQuizExamCommand requ
 }
 ```
 
-#### 3. Cơ chế đảm bảo & Xử lý ngoại lệ
-- Sử dụng Result Pattern: Trả về `Result.Failure(Error.NotFound)` rõ ràng nếu không tìm thấy kỹ năng, không throw ngoại lệ 500.
+#### 3. Cơ chế đảm bảo, Xử lý ngoại lệ & Ghi chú Tối ưu Production
+- **Result Pattern**: Trả về `Result.Failure(Error.NotFound)` rõ ràng nếu không tìm thấy kỹ năng hoặc chưa có câu hỏi, không throw ngoại lệ 500.
+- **Ghi chú mở rộng Production (điểm cộng phản biện)**: Vì `CreateQuizExam` lưu chung vào bảng `MockExams` (`ExamCategory = "QUIZ"`), khi số lượng phiếu bài tập vi mô tăng lên hàng nghìn dòng, cần nâng cấp `GetMockExamsQueryHandler` sang **Server-side Filtering (`WHERE exam_category = ...`) + Pagination (`Skip/Take`)** kèm composite index `(exam_category, created_at DESC)` để trang Academic không phải load toàn bộ phiếu `QUIZ` cùng lúc.
 
 #### 4. Kết luận nghiệm thu
 - **Trạng thái**: Đạt chuẩn (Pass) - Đáp ứng hoàn hảo API 19 phục vụ chia nhóm của Practice Service.
 
 </details>
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
 <summary>QuestionsController.cs</summary>
 
 **Đường dẫn mã nguồn**: [All Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Controllers/QuestionsController.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Controllers/QuestionsController.cs)
 
 #### 1. Bài toán Nghiệp vụ
-- **Mục tiêu**: Cung cấp giao diện quản trị câu hỏi: tạo câu hỏi mới, chỉnh sửa nội dung/đáp án/độ khó Bloom và phân trang tìm kiếm theo chuyên đề kỹ năng.
-- **Quy tắc nghiệp vụ**: Bắt buộc có đủ 4 phương án, chỉ định duy nhất 1 đáp án đúng (`A`, `B`, `C`, `D`), tự động tính mã băm chống trùng lặp.
+- **Mục tiêu**: Cung cấp giao diện quản trị ngân hàng câu hỏi gốc (`/api/content/questions`): CRUD chuẩn CQRS (MediatR + `Result<T>`), tự động xóa cache (`ContentCacheKeys.InvalidateCatalog(_cache)`) khi dữ liệu thay đổi, và quy trình **khóa/kiểm duyệt câu hỏi bị báo lỗi (`Flag`/`Unflag`)**.
+- **Quy tắc nghiệp vụ**: Bắt buộc đủ 4 phương án A-D, 1 đáp án đúng, phân loại độ khó Bloom 1–6; khi học sinh báo lỗi (`POST /{id}/flag`), câu hỏi lập tức bị đặt `IsFlagged = true` để khóa khỏi mọi luồng phát đề chờ giáo viên duyệt (`GET /flagged` -> `POST /{id}/unflag`).
+- **Ghi chú Cache Invalidation (`IMemoryCache`)**: Khi `Create`/`Update`/`Delete` thành công, gọi ngay `ContentCacheKeys.InvalidateCatalog(_cache)` để xóa bản cache cũ trên RAM, tránh Stale Cache. *(Điểm nâng cấp ghi nhớ: bổ sung thêm `ContentCacheKeys.InvalidateCatalog(_cache)` sau `SaveChangesAsync` ở `FlagQuestion` và `UnflagQuestion` để số đếm câu hỏi khả dụng trên cache cập nhật tức thì ngay khi học sinh báo lỗi).*
 
 #### 2. Hàm chính & Đoạn code đáp ứng nghiệp vụ
 | Hàm / Endpoint chính | Công dụng cốt lõi |
@@ -822,7 +824,7 @@ public async Task<IActionResult> CreateQuestion([FromBody] CreateQuestionCommand
 
 </details>
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
 <summary>FlexibleCharJsonConverter.cs</summary>
 
