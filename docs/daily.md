@@ -37,3 +37,7 @@
   - Xóa 9 bảng legacy 0 dòng trên Supabase (`practice.*` & `public.*`), giữ nguyên 2 bảng `__EFMigrationsHistory` đang được EF Core sử dụng.
   - Cập nhật [SQL.sql](./SQL/SQL.sql): bổ sung `pgvector`, schema `v_eval_ai`, 13 bảng còn thiếu, đồng bộ 16 bảng lệch cột và loại bỏ 9 bảng thừa ngoài phạm vi OS-01 → kiểm chứng tự động đạt **58/58 bảng khớp 1:1 với Live Supabase (0 lệch cột)**.
   - Đồng bộ trang `Logical` và `Physical` trong [V_Eval_ERD.drawio](./SQL/V_Eval_ERD.drawio) khớp 100% với `SQL.sql` (`58` bảng, `96` liên kết, `0` dangling edges), giữ nguyên trang `Conceptual` tổng quát.
+
+## [01/12/2026]
+- **Đồng nhất trang `Conceptual` trong [V_Eval_ERD.drawio](./SQL/V_Eval_ERD.drawio)**:
+  - Loại bỏ thực thể `Aspiration` (ngoài phạm vi OS-01) và bổ sung 2 thực thể khái quát cho phân hệ AI (`AIKnowledge`, `AITutorSession`) kèm 4 liên kết chuẩn → `Conceptual` đạt `22` thực thể, `41` liên kết, `0` dangling edges; cả 3 tầng ERD (`Conceptual`, `Logical`, `Physical`) và `SQL.sql` khớp 100% với Supabase.
