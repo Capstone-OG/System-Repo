@@ -13,7 +13,7 @@
 <details>
 <summary>CurriculumAiService.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/CurriculumAiService.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/CurriculumAiService.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/CurriculumAiService.cs`
 
 #### 1. Bài toán Nghiệp vụ & Luồng xử lý
 - **Mục tiêu**: Xây dựng Động cơ AI Tri thức Sư phạm & Nhận diện Dạng bài bóc tách cây phân cấp chuẩn SGK GDPT 2018 (Miền tri thức -> Chương -> Bài -> Dạng bài kèm 4 khối nội dung cốt lõi: Bloom L1-L4, 4 bước giải KaTeX, bẫy sai lầm, mẹo Casio).
@@ -83,7 +83,7 @@
 <details>
 <summary>MultiCloudExamParserService.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/MultiCloudExamParserService.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/MultiCloudExamParserService.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/MultiCloudExamParserService.cs`
 
 #### 1. Bài toán Nghiệp vụ & Luồng xử lý
 - **Mục tiêu cốt lõi**: Bóc tách, số hóa và tự động giải (Auto-Solve) các bộ đề thi quy mô lớn (ĐGNL 120–150 câu hỏi hoặc đề THPT Quốc gia) từ file PDF scan hoặc vector bằng thị giác máy tính đa đám mây (Multi-Cloud Vision AI: Gemini + OpenAI + Local PdfPig).
@@ -169,7 +169,7 @@ public async Task<ParsedExamDto> ParsePdfAsync(
 <details>
 <summary>TextbookRepository.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Repositories/TextbookRepository.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Repositories/TextbookRepository.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Repositories/TextbookRepository.cs`
 
 #### 1. Bài toán Nghiệp vụ & Bản chất Kiến trúc
 - **Bản chất mô hình phân cấp Cha - Con (`KnowledgeSources` & `KnowledgeVectorChunks`)**:
@@ -297,7 +297,7 @@ public async Task<int> SaveTextbookAndChunksAsync(TextbookIngestResultDto dto, C
 <details>
 <summary>CurriculumEndpoints.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.API/Endpoints/CurriculumEndpoints.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.API/Endpoints/CurriculumEndpoints.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.API/Endpoints/CurriculumEndpoints.cs`
 
 #### 1. Bài toán Nghiệp vụ & Kiến trúc Minimal API
 - **Kiến trúc Minimal API**:
@@ -392,7 +392,7 @@ group.MapPost("/extract", async (
 <details>
 <summary>TextbookEndpoints.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.API/Endpoints/TextbookEndpoints.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.API/Endpoints/TextbookEndpoints.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.API/Endpoints/TextbookEndpoints.cs`
 
 #### 1. Bài toán Nghiệp vụ & Kiến trúc Bất Đồng Bộ (Asynchronous Background Job & HTTP 202 Accepted)
 - **Thách thức bài toán thực tế**:
@@ -540,7 +540,7 @@ group.MapPost("/upload-pdf", async (
 <details>
 <summary>PdfPigTextbookParserService.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PdfPigTextbookParserService.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PdfPigTextbookParserService.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PdfPigTextbookParserService.cs`
 
 #### 1. Bài toán Nghiệp vụ & Chiến lược TOC-First + Text-First + Dual-OCR
 - **Mục tiêu**: Động cơ nạp tri thức Sách Giáo Khoa (SGK) thế hệ mới cho hàng trăm trang PDF mà không gây tốn kém token Vision AI không cần thiết.
@@ -562,7 +562,7 @@ group.MapPost("/upload-pdf", async (
 <details>
 <summary>GeminiEmbeddingService.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/GeminiEmbeddingService.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/GeminiEmbeddingService.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/GeminiEmbeddingService.cs`
 
 #### 1. Bài toán Nghiệp vụ & Chuẩn Vector 768 Chiều (MRL)
 - **Mục tiêu**: Cung cấp dịch vụ nhúng vector ngữ nghĩa (`IEmbeddingService`) chuẩn **768 chiều** trực tiếp bằng C# sử dụng Google Gemini Embedding API (`models/gemini-embedding-001` với tham số Matryoshka Representation Learning `outputDimensionality = 768`).
@@ -583,7 +583,7 @@ group.MapPost("/upload-pdf", async (
 <details>
 <summary>PgVectorDbService.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PgVectorDbService.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PgVectorDbService.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PgVectorDbService.cs`
 
 #### 1. Bài toán Nghiệp vụ & Truy vấn HNSW Thật trên PostgreSQL
 - **Mục tiêu**: Thay thế hoàn toàn `QdrantVectorDbService` (in-memory tạm thời trước đây) bằng dịch vụ Vector Database thật (`IVectorDbService`) chạy trực tiếp trên PostgreSQL `pgvector` với chỉ mục **HNSW 768 chiều** (`v_eval_ai."KnowledgeVectorChunks"`).
@@ -604,7 +604,7 @@ group.MapPost("/upload-pdf", async (
 <details>
 <summary>CurriculumTaxonomyRegistry.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/CurriculumTaxonomyRegistry.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/CurriculumTaxonomyRegistry.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/CurriculumTaxonomyRegistry.cs`
 
 #### 1. Bài toán Nghiệp vụ (Zero-Hardcode Ma trận GDPT 2018)
 - **Mục tiêu**: Bộ nạp và đối chiếu Ma trận Nội dung Chương trình GDPT 2018 (Lớp 10–11–12 & ĐGNL ĐHQG-HCM) hoàn toàn động từ file cấu hình JSON (`Templates/Taxonomy/gdpt2018_dgnl_taxonomy.json` — 3.573 dòng), không hardcode tên chương/bài trong logic C#.
@@ -624,7 +624,7 @@ group.MapPost("/upload-pdf", async (
 <details>
 <summary>PdfPigLocalExamParser.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PdfPigLocalExamParser.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PdfPigLocalExamParser.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PdfPigLocalExamParser.cs`
 
 #### 1. Bài toán Nghiệp vụ (Tầng Dự Phòng 100% Offline)
 - **Mục tiêu**: Bộ bóc tách đề thi PDF cục bộ viết 100% bằng C# (`UglyToad.PdfPig`), không phụ thuộc Python hay Cloud AI. Đóng vai trò tầng dự phòng số 3 (Zero-Failure) trong `MultiCloudExamParserService` khi mất mạng hoặc cạn quota cả Gemini lẫn OpenAI.
@@ -643,7 +643,7 @@ group.MapPost("/upload-pdf", async (
 <details>
 <summary>PdfImageExtractor.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PdfImageExtractor.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PdfImageExtractor.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PdfImageExtractor.cs`
 
 #### 1. Bài toán Nghiệp vụ & Cơ chế Cắt + Ghép Ảnh 4 Bước (`ExtractImages` & `MapImagesToExam`)
 - **Mục tiêu**: Trích xuất chính xác hình vẽ đồ thị, sơ đồ thí nghiệm, hình học không gian từ PDF gốc bằng `PDFtoImage` (PDFium) + `SkiaSharp` kết hợp `BoundingBox` từ `PdfPig`.
@@ -669,11 +669,11 @@ group.MapPost("/upload-pdf", async (
 <summary>ExamEndpoints.cs & Các thành phần hỗ trợ (AiGrpcService, SocraticTutorService, JobManagers, PromptTemplateService)</summary>
 
 **Đường dẫn mã nguồn**:
-- [ExamEndpoints.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.API/Endpoints/ExamEndpoints.cs)
-- [AiGrpcService.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.API/GrpcServices/AiGrpcService.cs)
-- [SocraticTutorService.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/SocraticTutorService.cs)
-- [InMemoryExamJobManager.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/InMemoryExamJobManager.cs) & [InMemoryTextbookJobManager.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/InMemoryTextbookJobManager.cs)
-- [PromptTemplateService.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PromptTemplateService.cs)
+- `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.API/Endpoints/ExamEndpoints.cs`
+- `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.API/GrpcServices/AiGrpcService.cs`
+- `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/SocraticTutorService.cs`
+- `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/InMemoryExamJobManager.cs` & `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/InMemoryTextbookJobManager.cs`
+- `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Infrastructure/Services/PromptTemplateService.cs`
 
 #### Hàm & Tham số cốt lõi
 | Thành phần | Công dụng & Tham số thực tế |
@@ -690,7 +690,7 @@ group.MapPost("/upload-pdf", async (
 <details>
 <summary>TutorSession.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Domain/Entities/TutorSession.cs](../../All%20Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Domain/Entities/TutorSession.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Domain/Entities/TutorSession.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Quản lý trạng thái và tính bất biến của một phiên tương tác giữa học sinh và AI Tutor; đảm bảo các tin nhắn trao đổi được lưu trữ đúng thứ tự thời gian và đúng vai trò (`Student` hoặc `Assistant`).
@@ -737,7 +737,7 @@ public class TutorSession
 <details>
 <summary>CreateQuizExamCommandHandler.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Commands/CreateQuizExam/CreateQuizExamCommandHandler.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Commands/CreateQuizExam/CreateQuizExamCommandHandler.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Commands/CreateQuizExam/CreateQuizExamCommandHandler.cs`
 
 #### 1. Bài toán Nghiệp vụ & Luồng gọi từ Frontend
 - **Mục tiêu**: Tự động đóng gói phiếu bài tập thích ứng (Adaptive Quiz Worksheet) gồm 5–10 câu hỏi nhắm thẳng vào các kỹ năng yếu chung (`CommonWeakSkillIds`) của nhóm học sinh, lưu vào bảng `MockExams` với `ExamCategory = "QUIZ"`, `IsPublished = true`, thời lượng `Math.Max(10, số_câu * 2)` phút.
@@ -788,7 +788,7 @@ public async Task<Result<QuizExamResponseDto>> Handle(CreateQuizExamCommand requ
 <details>
 <summary>QuestionsController.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Controllers/QuestionsController.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Controllers/QuestionsController.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Controllers/QuestionsController.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Cung cấp giao diện quản trị ngân hàng câu hỏi gốc (`/api/content/questions`): CRUD chuẩn CQRS (MediatR + `Result<T>`), tự động xóa cache (`ContentCacheKeys.InvalidateCatalog(_cache)`) khi dữ liệu thay đổi, và quy trình **khóa/kiểm duyệt câu hỏi bị báo lỗi (`Flag`/`Unflag`)**.
@@ -828,7 +828,7 @@ public async Task<IActionResult> CreateQuestion([FromBody] CreateQuestionCommand
 <details>
 <summary>FlexibleCharJsonConverter.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Common/Converters/FlexibleCharJsonConverter.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Common/Converters/FlexibleCharJsonConverter.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Common/Converters/FlexibleCharJsonConverter.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Tiếp nhận đáp án đúng của câu hỏi từ nhiều nguồn khác nhau (chuỗi `"A"`, ký tự `'A'`, hoặc số nguyên `0 -> A`) mà không gây lỗi phân giải JSON.
@@ -864,11 +864,11 @@ public override char Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSer
 
 </details>
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
 <summary>content.proto</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Protos/content.proto](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Protos/content.proto)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Protos/content.proto`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Cho phép Practice Service và Gateway giao tiếp với Content Service qua kênh HTTP/2 tốc độ cao để lấy ma trận đề thi và cây kỹ năng chuẩn.
@@ -906,11 +906,11 @@ message SkillNode {
 
 </details>
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
 <summary>ContentDbContext.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Content_Service/V-Eval-Content_Service.Infrastructure/Persistence/ContentDbContext.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Infrastructure/Persistence/ContentDbContext.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Infrastructure/Persistence/ContentDbContext.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Quản trị dữ liệu ngân hàng đề thi, câu hỏi và cây kỹ năng trên cơ sở dữ liệu Supabase PostgreSQL phân tách theo schema độc lập.
@@ -942,31 +942,42 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 
 </details>
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
-<summary>CurriculumController.cs & CurriculumTreeService.cs</summary>
+<summary>CurriculumController.cs, GetCurriculumTreeQuery.cs & ImportCurriculumCommandHandler.cs</summary>
 
 **Đường dẫn mã nguồn**:
-- [CurriculumController.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Controllers/CurriculumController.cs)
-- [CurriculumTreeService.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Infrastructure/Services/CurriculumTreeService.cs)
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Controllers/CurriculumController.cs`
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Curriculum/Queries/GetCurriculumTree/GetCurriculumTreeQuery.cs`
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Curriculum/Commands/ImportCurriculum/ImportCurriculumCommandHandler.cs`
 
+#### 1. Điểm sáng kỹ thuật: Tối ưu Supabase Egress (> 95% băng thông) & Chống Cartesian Explosion
+- **Tách 3 truy vấn độc lập + `QuerySplittingBehavior.SplitQuery` (`GetCurriculumTreeQuery.cs`, dòng 31–55)**:
+  - Tránh `JOIN` khổng lồ giữa `CompetencyDomains x Skills x Prerequisites x Materials x Questions` gây bùng nổ tích Đề-các (Cartesian Explosion); dùng `.AsNoTracking()` và ghép bằng `Dictionary` trên RAM (`O(1)`).
+- **Kéo tối đa đúng 1 câu hỏi mẫu / kỹ năng thay vì toàn bộ ngân hàng (`GetCurriculumTreeQuery.cs`, dòng 57–95)**:
+  - Chạy `GroupBy(q => q.SkillId)` ngay trong PostgreSQL để lấy tổng `Count` + duy nhất 1 `SampleQuestionId` đại diện, sau đó chỉ tải đúng các câu hỏi mẫu đó (`Where(q => sampleQuestionIds.Contains(q.QuestionId))`) -> giảm trên 95% lượng dữ liệu Egress từ Supabase.
+- **RAM Cache 30 phút + Chống Thundering Herd (`CurriculumController.cs`, dòng 23–71)**:
+  - Cache toàn cây vào `IMemoryCache` (TTL 30 phút) kết hợp **Double-Checked Locking bằng `SemaphoreSlim(1, 1)`**: nếu nhiều người cùng truy cập khi cache vừa hết hạn, chỉ duy nhất 1 request truy vấn Supabase, các request còn lại đọc từ RAM (`0 bytes Egress`).
+- **Tự động xóa Cache khi dữ liệu đổi**: Mọi thao tác `ImportCurriculum` / `Create` / `Update` / `Delete` thành công đều gọi `ContentCacheKeys.InvalidateCatalog(_cache)`.
+
+#### 2. Hàm / Endpoint chính
 | Hàm / Endpoint chính | Công dụng cốt lõi |
 | :--- | :--- |
-| `GetCurriculumTree` (`GET`), `ImportCurriculum` (`POST /import`), `UpdatePattern` (`PUT /patterns/{id}`), `CreateNode`/`UpdateNode`/`DeleteNode` | Quản trị toàn bộ cây chương trình GDPT 2018 (Miền -> Chương -> Bài -> Dạng bài) và đồng bộ từ SGK Studio. |
-| `CurriculumTreeService` (Cô lập môn/chương & lọc ngôn ngữ) | Siết chặt cô lập môn học/chương, lọc loại bỏ tài liệu sai ngôn ngữ, kế thừa tri thức anh em và hỗ trợ lưu đa hình Pattern ID từ Studio. |
+| `CurriculumController` (`GetCurriculumTree`, `ImportCurriculum`, `UpdatePattern`, `CreateNode`/`UpdateNode`/`DeleteNode`) | Quản trị toàn bộ cây chương trình GDPT 2018 (Miền -> Chương -> Bài -> Dạng bài), cache 30 phút bằng `SemaphoreSlim` và đồng bộ từ SGK Studio. |
+| `GetCurriculumTreeQueryHandler` & `ImportCurriculumCommandHandler` | Dựng cây phân cấp 3 tầng tối ưu Egress (>95%), cô lập môn/chương, lọc ngôn ngữ qua `SubjectTaxonomyHelper`, kế thừa học liệu và nhập cấu trúc từ Studio. |
 
 </details>
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
 <summary>MockExamsController.cs & Bộ CQRS MockExams (Import, Publish, Delete, Queries)</summary>
 
 **Đường dẫn mã nguồn**:
-- [MockExamsController.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Controllers/MockExamsController.cs)
-- [ImportMockExamCommandHandler.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Commands/ImportMockExam/ImportMockExamCommandHandler.cs)
-- [PublishMockExamCommandHandler.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Commands/PublishMockExam/PublishMockExamCommandHandler.cs)
-- [DeleteMockExamCommandHandler.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Commands/DeleteMockExam/DeleteMockExamCommandHandler.cs)
-- [GetMockExamsQueryHandler.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Queries/GetMockExams/GetMockExamsQueryHandler.cs) & [GetMockExamByIdQueryHandler.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Queries/GetMockExamById/GetMockExamByIdQueryHandler.cs)
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Controllers/MockExamsController.cs`
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Commands/ImportMockExam/ImportMockExamCommandHandler.cs`
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Commands/PublishMockExam/PublishMockExamCommandHandler.cs`
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Commands/DeleteMockExam/DeleteMockExamCommandHandler.cs`
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Queries/GetMockExams/GetMockExamsQueryHandler.cs` & `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/MockExams/Queries/GetMockExamById/GetMockExamByIdQueryHandler.cs`
 
 | Hàm / Endpoint chính | Công dụng cốt lõi |
 | :--- | :--- |
@@ -974,13 +985,13 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 
 </details>
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
 <summary>ContentGrpcService.cs & SubjectTaxonomyHelper.cs</summary>
 
 **Đường dẫn mã nguồn**:
-- [ContentGrpcService.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Services/ContentGrpcService.cs)
-- [SubjectTaxonomyHelper.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Common/Helpers/SubjectTaxonomyHelper.cs)
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Services/ContentGrpcService.cs`
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Common/Helpers/SubjectTaxonomyHelper.cs`
 
 | Hàm chính | Công dụng cốt lõi |
 | :--- | :--- |
@@ -994,10 +1005,10 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 <summary>DiagnosticController.cs, DiagnosticExamSeeder.cs & Bộ CQRS Questions</summary>
 
 **Đường dẫn mã nguồn**:
-- [DiagnosticController.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Controllers/DiagnosticController.cs)
-- [DiagnosticExamSeeder.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Infrastructure/Persistence/Seeds/DiagnosticExamSeeder.cs)
-- [CreateQuestionCommandHandler.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Commands/CreateQuestion/CreateQuestionCommandHandler.cs), [UpdateQuestionCommandHandler.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Commands/UpdateQuestion/UpdateQuestionCommandHandler.cs), [DeleteQuestionCommandHandler.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Commands/DeleteQuestion/DeleteQuestionCommandHandler.cs)
-- [GetQuestionByIdQueryHandler.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Queries/GetQuestionById/GetQuestionByIdQueryHandler.cs) & [GetQuestionsBySkillQueryHandler.cs](../../All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Queries/GetQuestionsBySkill/GetQuestionsBySkillQueryHandler.cs)
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Controllers/DiagnosticController.cs`
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Infrastructure/Persistence/Seeds/DiagnosticExamSeeder.cs`
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Commands/CreateQuestion/CreateQuestionCommandHandler.cs`, `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Commands/UpdateQuestion/UpdateQuestionCommandHandler.cs`, `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Commands/DeleteQuestion/DeleteQuestionCommandHandler.cs`
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Queries/GetQuestionById/GetQuestionByIdQueryHandler.cs` & `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Queries/GetQuestionsBySkill/GetQuestionsBySkillQueryHandler.cs`
 
 | Hàm / Endpoint chính | Công dụng cốt lõi |
 | :--- | :--- |
@@ -1015,7 +1026,7 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 <details>
 <summary>ClassMicroClusterer.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Common/Graph/ClassMicroClusterer.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Common/Graph/ClassMicroClusterer.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Common/Graph/ClassMicroClusterer.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Giải quyết bài toán lớp học offline 20 học sinh: Tự động phân bổ học sinh vào các bàn học 3–5 bạn có cùng năng lực và cùng điểm nghẽn kiến thức để giáo viên kèm cặp tập trung.
@@ -1062,7 +1073,7 @@ public List<MicroGroupResult> Partition(List<StudentSkillProfileItem> students, 
 <details>
 <summary>SubmitDiagnosticCommandHandler.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/DiagnosticSubmissions/Commands/SubmitDiagnostic/SubmitDiagnosticCommandHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/DiagnosticSubmissions/Commands/SubmitDiagnostic/SubmitDiagnosticCommandHandler.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/DiagnosticSubmissions/Commands/SubmitDiagnostic/SubmitDiagnosticCommandHandler.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Xử lý bài nộp khảo sát chẩn đoán 30 câu hỏi của học sinh: tính điểm số, lưu thời gian làm từng câu (`telemetry`) và ghi nhận điểm năng lực.
@@ -1112,7 +1123,7 @@ public async Task<Result<DiagnosticSubmissionResponseDto>> Handle(SubmitDiagnost
 <details>
 <summary>AssignGroupWorksheetCommandHandler.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Classes/Commands/AssignGroupWorksheet/AssignGroupWorksheetCommandHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Classes/Commands/AssignGroupWorksheet/AssignGroupWorksheetCommandHandler.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Classes/Commands/AssignGroupWorksheet/AssignGroupWorksheetCommandHandler.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Tự động liên kết đề quiz được sinh ra từ Content Service (API 19) vào nhóm học tập của lớp học để cả bàn cùng làm bài luyện tập.
@@ -1148,7 +1159,7 @@ public async Task<Result<bool>> Handle(AssignGroupWorksheetCommand request, Canc
 <details>
 <summary>MistakeNotebook.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Domain/Entities/MistakeNotebook.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Domain/Entities/MistakeNotebook.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Domain/Entities/MistakeNotebook.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Quản lý các câu hỏi học sinh làm sai, tự động tính toán thời điểm cần ôn lại theo thuật toán SuperMemo-2 (SM-2) để củng cố trí nhớ dài hạn.
@@ -1189,7 +1200,7 @@ public class MistakeNotebook
 <details>
 <summary>BktEngineTests.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Tests/Adaptive/BktEngineTests.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Tests/Adaptive/BktEngineTests.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Tests/Adaptive/BktEngineTests.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Đảm bảo công thức toán học BKT cập nhật độ thuần thục `P(L_t)` sau mỗi câu trả lời đúng/sai hoạt động chính xác tuyệt đối trong dịch vụ Practice.
@@ -1227,10 +1238,10 @@ public void ComputePosterior_WhenLuckyGuessPenaltyApplies_ShouldLimitPltGrowth()
 <summary>Hệ thống Thanh toán PayOS VietQR (PaymentsController, PayOsPaymentService, PaymentRepository, Handlers)</summary>
 
 **Đường dẫn mã nguồn**:
-- [PaymentsController.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/PaymentsController.cs)
-- [PayOsPaymentService.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/Services/PayOsPaymentService.cs)
-- [PaymentRepository.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/Persistence/Repositories/PaymentRepository.cs)
-- [CreatePaymentLinkCommandHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Payments/Commands/CreatePaymentLink/CreatePaymentLinkCommandHandler.cs) & [ProcessPayOsWebhookCommandHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Payments/Commands/ProcessPayOsWebhook/ProcessPayOsWebhookCommandHandler.cs)
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/PaymentsController.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/Services/PayOsPaymentService.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/Persistence/Repositories/PaymentRepository.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Payments/Commands/CreatePaymentLink/CreatePaymentLinkCommandHandler.cs` & `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Payments/Commands/ProcessPayOsWebhook/ProcessPayOsWebhookCommandHandler.cs`
 
 | Hàm / Endpoint chính | Công dụng cốt lõi |
 | :--- | :--- |
@@ -1245,10 +1256,10 @@ public void ComputePosterior_WhenLuckyGuessPenaltyApplies_ShouldLimitPltGrowth()
 <summary>Lộ trình Cá nhân hóa PLAR (Phối hợp tích hợp cùng team: RoadmapsController, GenerateRoadmapCommandHandler, RoadmapApprovalWorkflow, MilestoneBinder)</summary>
 
 **Đường dẫn mã nguồn**:
-- [RoadmapsController.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/RoadmapsController.cs)
-- [GenerateRoadmapCommandHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Roadmaps/Commands/GenerateRoadmap/GenerateRoadmapCommandHandler.cs)
-- [RoadmapApprovalWorkflow.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Roadmaps/Approval/RoadmapApprovalWorkflow.cs)
-- [MilestoneBinder.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Common/Graph/MilestoneBinder.cs)
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/RoadmapsController.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Roadmaps/Commands/GenerateRoadmap/GenerateRoadmapCommandHandler.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Roadmaps/Approval/RoadmapApprovalWorkflow.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Common/Graph/MilestoneBinder.cs`
 
 | Hàm / Endpoint chính | Công dụng cốt lõi |
 | :--- | :--- |
@@ -1262,9 +1273,9 @@ public void ComputePosterior_WhenLuckyGuessPenaltyApplies_ShouldLimitPltGrowth()
 <summary>Học tập Thích ứng ZPD & Vòng lặp 4 Pha PLAR (Phối hợp tích hợp cùng team: ZpdQuestionSelector & Stage Handlers)</summary>
 
 **Đường dẫn mã nguồn**:
-- [ZpdQuestionSelector.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Common/Adaptive/ZpdQuestionSelector.cs)
-- [StartStageCommandHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Stages/Commands/StartStage/StartStageCommandHandler.cs), [SubmitPreviewCommandHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Stages/Commands/SubmitPreview/SubmitPreviewCommandHandler.cs), [SubmitAnswerCommandHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Stages/Commands/SubmitAnswer/SubmitAnswerCommandHandler.cs), [ReflectCompleteCommandHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Stages/Commands/ReflectComplete/ReflectCompleteCommandHandler.cs)
-- [GetNextQuestionQueryHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Stages/Queries/GetNextQuestion/GetNextQuestionQueryHandler.cs) & [GetRemedialPackageQueryHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Stages/Queries/GetRemedialPackage/GetRemedialPackageQueryHandler.cs)
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Common/Adaptive/ZpdQuestionSelector.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Stages/Commands/StartStage/StartStageCommandHandler.cs`, `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Stages/Commands/SubmitPreview/SubmitPreviewCommandHandler.cs`, `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Stages/Commands/SubmitAnswer/SubmitAnswerCommandHandler.cs`, `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Stages/Commands/ReflectComplete/ReflectCompleteCommandHandler.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Stages/Queries/GetNextQuestion/GetNextQuestionQueryHandler.cs` & `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Stages/Queries/GetRemedialPackage/GetRemedialPackageQueryHandler.cs`
 
 | Hàm chính | Công dụng cốt lõi |
 | :--- | :--- |
@@ -1278,10 +1289,10 @@ public void ComputePosterior_WhenLuckyGuessPenaltyApplies_ShouldLimitPltGrowth()
 <summary>Cảnh báo Sớm & Thông báo Đa kênh (EarlyWarningsController, EarlyWarningSweepWorker, EarlyWarningSweepService, NotificationDispatcher)</summary>
 
 **Đường dẫn mã nguồn**:
-- [EarlyWarningsController.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/EarlyWarningsController.cs)
-- [EarlyWarningSweepWorker.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/BackgroundJobs/EarlyWarningSweepWorker.cs)
-- [EarlyWarningSweepService.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/Services/EarlyWarningSweepService.cs)
-- [NotificationDispatcher.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/Services/NotificationDispatcher.cs)
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/EarlyWarningsController.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/BackgroundJobs/EarlyWarningSweepWorker.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/Services/EarlyWarningSweepService.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/Services/NotificationDispatcher.cs`
 
 | Hàm / Endpoint chính | Công dụng cốt lõi |
 | :--- | :--- |
@@ -1295,10 +1306,10 @@ public void ComputePosterior_WhenLuckyGuessPenaltyApplies_ShouldLimitPltGrowth()
 <summary>Quản lý Lớp học, Lịch học, Thi thử, Ôn tập SM-2, Dashboard Phụ huynh & Clients (Classes, Schedules, MockExams, Mistakes, gRPC/HTTP)</summary>
 
 **Đường dẫn mã nguồn**:
-- [ClassesController.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/ClassesController.cs), [AutoPartitionMicroGroupsCommandHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Classes/Commands/AutoPartitionMicroGroups/AutoPartitionMicroGroupsCommandHandler.cs), [GetClassMicroGroupsQueryHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Classes/Queries/GetClassMicroGroups/GetClassMicroGroupsQueryHandler.cs)
-- [AcademicTermsController.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/AcademicTermsController.cs), [CoursesController.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/CoursesController.cs), [SchedulesController.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/SchedulesController.cs), [ScheduleService.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/Services/ScheduleService.cs)
-- [SubmitMockExamCommandHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/MockExams/Commands/SubmitMockExam/SubmitMockExamCommandHandler.cs), [SubmitDailyReviewCommandHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Mistakes/Commands/SubmitDailyReview/SubmitDailyReviewCommandHandler.cs), [GetDailyReviewQueryHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Mistakes/Queries/GetDailyReview/GetDailyReviewQueryHandler.cs)
-- [GetParentDashboardQueryHandler.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Analytics/Queries/GetParentDashboard/GetParentDashboardQueryHandler.cs), [ContentGrpcClient.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/GrpcClients/ContentGrpcClient.cs), [ContentHttpClient.cs](../../All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/HttpClients/ContentHttpClient.cs)
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/ClassesController.cs`, `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Classes/Commands/AutoPartitionMicroGroups/AutoPartitionMicroGroupsCommandHandler.cs`, `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Classes/Queries/GetClassMicroGroups/GetClassMicroGroupsQueryHandler.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/AcademicTermsController.cs`, `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/CoursesController.cs`, `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/SchedulesController.cs`, `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/Services/ScheduleService.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/MockExams/Commands/SubmitMockExam/SubmitMockExamCommandHandler.cs`, `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Mistakes/Commands/SubmitDailyReview/SubmitDailyReviewCommandHandler.cs`, `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Mistakes/Queries/GetDailyReview/GetDailyReviewQueryHandler.cs`
+- `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Analytics/Queries/GetParentDashboard/GetParentDashboardQueryHandler.cs`, `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/GrpcClients/ContentGrpcClient.cs`, `All Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/HttpClients/ContentHttpClient.cs`
 
 | Nhóm chức năng | Công dụng cốt lõi |
 | :--- | :--- |
@@ -1318,7 +1329,7 @@ public void ComputePosterior_WhenLuckyGuessPenaltyApplies_ShouldLimitPltGrowth()
 <details>
 <summary>ClaimsHeaderTransform.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Gateway/V-Eval-Gateway.API/Security/ClaimsHeaderTransform.cs](../../All%20Services/V-Eval-Gateway/V-Eval-Gateway.API/Security/ClaimsHeaderTransform.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Gateway/V-Eval-Gateway.API/Security/ClaimsHeaderTransform.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Đảm bảo an ninh cửa khẩu hệ thống: Bóc tách JWT Token đã xác thực thành các header sạch (`X-User-Id`, `X-User-Role`, `X-Campus-Id`) gửi xuống các microservice con, đồng thời cảnh báo Frontend làm mới token ngầm khi sắp hết hạn.
@@ -1360,7 +1371,7 @@ if (user.Identity?.IsAuthenticated == true)
 <details>
 <summary>RateLimiterExtensions.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Gateway/V-Eval-Gateway.API/RateLimiting/RateLimiterExtensions.cs](../../All%20Services/V-Eval-Gateway/V-Eval-Gateway.API/RateLimiting/RateLimiterExtensions.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Gateway/V-Eval-Gateway.API/RateLimiting/RateLimiterExtensions.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Ngăn chặn tình trạng spam request làm sập các dịch vụ tính toán nặng phía sau (đặc biệt là AI Engine và Exam Generator).
@@ -1392,7 +1403,7 @@ options.AddFixedWindowLimiter("fixed-policy", opt =>
 <details>
 <summary>CorrelationIdMiddleware.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Gateway/V-Eval-Gateway.API/Middlewares/CorrelationIdMiddleware.cs](../../All%20Services/V-Eval-Gateway/V-Eval-Gateway.API/Middlewares/CorrelationIdMiddleware.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Gateway/V-Eval-Gateway.API/Middlewares/CorrelationIdMiddleware.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Giúp kỹ sư truy vết nguyên nhân lỗi xuyên suốt từ Frontend -> Gateway -> Practice -> Content -> AI Engine thông qua một mã định danh duy nhất.
@@ -1430,7 +1441,7 @@ public async Task InvokeAsync(HttpContext context)
 <details>
 <summary>GatewayTransformProvider.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Gateway/V-Eval-Gateway.API/Transforms/GatewayTransformProvider.cs](../../All%20Services/V-Eval-Gateway/V-Eval-Gateway.API/Transforms/GatewayTransformProvider.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Gateway/V-Eval-Gateway.API/Transforms/GatewayTransformProvider.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Đóng gói toàn bộ các luật chuyển đổi URL (xóa path prefix `/api/v1/content` -> `/api/content`) và đính kèm khóa bí mật nội bộ `X-Internal-Secret` trước khi chuyển tiếp.
@@ -1468,10 +1479,10 @@ public void Apply(TransformBuilderContext context)
 <summary>GatewayAuthExtensions.cs, GlobalExceptionMiddleware.cs, RequestLoggingMiddleware.cs & Pipeline Extensions</summary>
 
 **Đường dẫn mã nguồn**:
-- [GatewayAuthExtensions.cs](../../All%20Services/V-Eval-Gateway/V-Eval-Gateway.API/Security/GatewayAuthExtensions.cs)
-- [GlobalExceptionMiddleware.cs](../../All%20Services/V-Eval-Gateway/V-Eval-Gateway.API/Middlewares/GlobalExceptionMiddleware.cs)
-- [RequestLoggingMiddleware.cs](../../All%20Services/V-Eval-Gateway/V-Eval-Gateway.API/Middlewares/RequestLoggingMiddleware.cs)
-- [ServiceCollectionExtensions.cs](../../All%20Services/V-Eval-Gateway/V-Eval-Gateway.API/Extensions/ServiceCollectionExtensions.cs) & [MiddlewarePipelineExtensions.cs](../../All%20Services/V-Eval-Gateway/V-Eval-Gateway.API/Extensions/MiddlewarePipelineExtensions.cs)
+- `All Services/V-Eval-Gateway/V-Eval-Gateway.API/Security/GatewayAuthExtensions.cs`
+- `All Services/V-Eval-Gateway/V-Eval-Gateway.API/Middlewares/GlobalExceptionMiddleware.cs`
+- `All Services/V-Eval-Gateway/V-Eval-Gateway.API/Middlewares/RequestLoggingMiddleware.cs`
+- `All Services/V-Eval-Gateway/V-Eval-Gateway.API/Extensions/ServiceCollectionExtensions.cs` & `All Services/V-Eval-Gateway/V-Eval-Gateway.API/Extensions/MiddlewarePipelineExtensions.cs`
 
 | File / Hàm chính | Công dụng cốt lõi |
 | :--- | :--- |
@@ -1491,7 +1502,7 @@ public void Apply(TransformBuilderContext context)
 <details>
 <summary>Result.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Application/Common/Models/Result.cs](../../All%20Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Application/Common/Models/Result.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Application/Common/Models/Result.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Chuẩn hóa luồng phản hồi kết quả nghiệp vụ, loại bỏ việc ném ngoại lệ (`throw new Exception`) gây sụt giảm hiệu năng hệ thống khi gặp các lỗi nghiệp vụ thông thường (sai mật khẩu, email tồn tại, OTP hết hạn).
@@ -1530,7 +1541,7 @@ public class Result
 <details>
 <summary>ProvisionUserCommand.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Application/Features/Users/Commands/ProvisionUser/ProvisionUserCommand.cs](../../All%20Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Application/Features/Users/Commands/ProvisionUser/ProvisionUserCommand.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Application/Features/Users/Commands/ProvisionUser/ProvisionUserCommand.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Hỗ trợ Giám đốc học thuật và Quản trị viên cơ sở tạo mới danh sách tài khoản học sinh, giáo viên nhanh chóng kèm thông tin hồ sơ liên kết.
@@ -1570,7 +1581,7 @@ public async Task<Result<UserDto>> Handle(ProvisionUserCommand request, Cancella
 <details>
 <summary>AppDbContext.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Infrastructure/Persistence/AppDbContext.cs](../../All%20Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Infrastructure/Persistence/AppDbContext.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Infrastructure/Persistence/AppDbContext.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Tách biệt dữ liệu chứng thực tài khoản nhạy cảm (`iam`) và dữ liệu thông tin cá nhân học sinh/giáo viên (`profile`) trên cùng một database Supabase để tăng cường bảo mật.
@@ -1605,7 +1616,7 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 <details>
 <summary>IdentityGrpcService.cs</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.API/Services/IdentityGrpcService.cs](../../All%20Services/V-Eval-Identity_Service/V-Eval-Identity_Service.API/Services/IdentityGrpcService.cs)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.API/Services/IdentityGrpcService.cs`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Cung cấp hàm kiểm tra tính hợp lệ của token và lấy thông tin chi tiết của người dùng cho các microservice nội bộ mà không cần giải mã token lặp lại.
@@ -1660,9 +1671,9 @@ public override async Task<ValidatePermissionResponse> ValidateUserPermission(
 <summary>AuthController.cs, UsersController.cs & BrevoSmtpEmailService.cs</summary>
 
 **Đường dẫn mã nguồn**:
-- [AuthController.cs](../../All%20Services/V-Eval-Identity_Service/V-Eval-Identity_Service.API/Controllers/AuthController.cs)
-- [UsersController.cs](../../All%20Services/V-Eval-Identity_Service/V-Eval-Identity_Service.API/Controllers/UsersController.cs)
-- [BrevoSmtpEmailService.cs](../../All%20Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Infrastructure/Services/BrevoSmtpEmailService.cs)
+- `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.API/Controllers/AuthController.cs`
+- `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.API/Controllers/UsersController.cs`
+- `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Infrastructure/Services/BrevoSmtpEmailService.cs`
 
 | File / Hàm chính | Công dụng cốt lõi |
 | :--- | :--- |
@@ -1677,10 +1688,10 @@ public override async Task<ValidatePermissionResponse> ValidateUserPermission(
 <summary>EmailValidationHelper.cs, ParentLinkingFeatures.cs, UserRepository.cs & DbInitializer.cs</summary>
 
 **Đường dẫn mã nguồn**:
-- [EmailValidationHelper.cs](../../All%20Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Application/Common/Validators/EmailValidationHelper.cs)
-- [ParentLinkingFeatures.cs](../../All%20Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Application/Features/Users/ParentLinking/ParentLinkingFeatures.cs)
-- [UserRepository.cs](../../All%20Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Infrastructure/Persistence/Repositories/UserRepository.cs)
-- [DbInitializer.cs](../../All%20Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Infrastructure/Persistence/Seeds/DbInitializer.cs)
+- `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Application/Common/Validators/EmailValidationHelper.cs`
+- `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Application/Features/Users/ParentLinking/ParentLinkingFeatures.cs`
+- `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Infrastructure/Persistence/Repositories/UserRepository.cs`
+- `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Infrastructure/Persistence/Seeds/DbInitializer.cs`
 
 | File / Hàm chính | Công dụng cốt lõi |
 | :--- | :--- |
@@ -1699,7 +1710,7 @@ public override async Task<ValidatePermissionResponse> ValidateUserPermission(
 <details>
 <summary>CurriculumExplorerView.jsx</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Web_Client/src/components/curriculum/CurriculumExplorerView.jsx](../../All%20Services/V-Eval-Web_Client/src/components/curriculum/CurriculumExplorerView.jsx)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Web_Client/src/components/curriculum/CurriculumExplorerView.jsx`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Cung cấp không gian làm việc trực quan cho giáo viên và giám đốc học thuật duyệt cây kỹ năng, xem tài liệu lý thuyết, chỉnh sửa câu hỏi mẫu và cập nhật cấu trúc chuyên đề.
@@ -1740,7 +1751,7 @@ return (
 <details>
 <summary>HierarchicalMathPalette.jsx</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Web_Client/src/components/curriculum/HierarchicalMathPalette.jsx](../../All%20Services/V-Eval-Web_Client/src/components/curriculum/HierarchicalMathPalette.jsx)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Web_Client/src/components/curriculum/HierarchicalMathPalette.jsx`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Hỗ trợ giáo viên chèn nhanh các công thức toán, ký hiệu tích phân, ma trận, hóa học và bảng biến thiên vào trình soạn thảo mà không cần nhớ cú pháp mã LaTeX phức tạp.
@@ -1781,7 +1792,7 @@ return (
 <details>
 <summary>VariationTable.jsx</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Web_Client/src/components/common/VariationTable.jsx](../../All%20Services/V-Eval-Web_Client/src/components/common/VariationTable.jsx)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Web_Client/src/components/common/VariationTable.jsx`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Hiển thị bảng biến thiên trực quan cho môn Toán học (dòng giá trị `x`, dòng dấu đạo hàm `y'`, và dòng chiều biến thiên đồ thị `y` kèm mũi tên đồng biến/nghịch biến, tiệm cận đứng `||`).
@@ -1829,7 +1840,7 @@ export default function VariationTable({ data }) {
 <details>
 <summary>DiagnosticAssessmentPage.jsx</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Web_Client/src/components/diagnostic/DiagnosticAssessmentPage.jsx](../../All%20Services/V-Eval-Web_Client/src/components/diagnostic/DiagnosticAssessmentPage.jsx)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Web_Client/src/components/diagnostic/DiagnosticAssessmentPage.jsx`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Giao diện cho học sinh làm bài khảo sát đầu vào: đếm ngược tổng thời gian (45 phút), ghi nhận số giây làm cho từng câu hỏi độc lập (`time_spent_seconds`) và tự động nộp bài khi hết giờ.
@@ -1861,7 +1872,7 @@ const handleSelectOption = (questionId, optionKey) => {
 <details>
 <summary>ClassMicroGroupsModal.jsx</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Web_Client/src/components/modals/ClassMicroGroupsModal.jsx](../../All%20Services/V-Eval-Web_Client/src/components/modals/ClassMicroGroupsModal.jsx)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Web_Client/src/components/modals/ClassMicroGroupsModal.jsx`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Cho phép giáo viên xem sơ đồ phân chia bàn học trong lớp 20 học sinh, xem các kỹ năng yếu chung của từng bàn và bấm nút phát phiếu bài tập thích ứng ngay tại lớp.
@@ -1895,7 +1906,7 @@ const handleAutoAssignWorksheet = async (groupId, weakSkillIds) => {
 <details>
 <summary>apiClient.js</summary>
 
-**Đường dẫn mã nguồn**: [All Services/V-Eval-Web_Client/src/services/apiClient.js](../../All%20Services/V-Eval-Web_Client/src/services/apiClient.js)
+**Đường dẫn mã nguồn**: `All Services/V-Eval-Web_Client/src/services/apiClient.js`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Đảm bảo phiên làm việc của người dùng diễn ra liền mạch: Khi API Gateway gửi về header cảnh báo `X-Token-Refresh-Required: true`, client tự động gọi API gia hạn token trong nền mà không làm ngắt quãng thao tác trên màn hình.
@@ -1939,10 +1950,10 @@ apiClient.interceptors.response.use(
 <summary>Studio SGK, Trình soạn thảo Học thuật & Phòng thi Giám sát (PedagogicalTextbookStudio, AcademicDocEditor, ProctoredExamRunner, curriculumStorageBridge)</summary>
 
 **Đường dẫn mã nguồn**:
-- [PedagogicalTextbookStudio.jsx](../../All%20Services/V-Eval-Web_Client/src/components/studio/PedagogicalTextbookStudio.jsx)
-- [AcademicDocEditor.jsx](../../All%20Services/V-Eval-Web_Client/src/components/studio/AcademicDocEditor.jsx)
-- [ProctoredExamRunner.jsx](../../All%20Services/V-Eval-Web_Client/src/components/exam/ProctoredExamRunner.jsx)
-- [curriculumStorageBridge.js](../../All%20Services/V-Eval-Web_Client/src/services/curriculumStorageBridge.js)
+- `All Services/V-Eval-Web_Client/src/components/studio/PedagogicalTextbookStudio.jsx`
+- `All Services/V-Eval-Web_Client/src/components/studio/AcademicDocEditor.jsx`
+- `All Services/V-Eval-Web_Client/src/components/exam/ProctoredExamRunner.jsx`
+- `All Services/V-Eval-Web_Client/src/services/curriculumStorageBridge.js`
 
 | Component / Module | Công dụng cốt lõi |
 | :--- | :--- |
@@ -1958,9 +1969,9 @@ apiClient.interceptors.response.use(
 <summary>Cổng Học sinh, Máy tính Casio FX-580 & Điều hướng 5 Vai trò (StudentPortalView, CasioFx580Drawer, App.jsx)</summary>
 
 **Đường dẫn mã nguồn**:
-- [StudentPortalView.jsx](../../All%20Services/V-Eval-Web_Client/src/components/student/StudentPortalView.jsx)
-- [CasioFx580Drawer.jsx](../../All%20Services/V-Eval-Web_Client/src/components/tools/CasioFx580Drawer.jsx)
-- [App.jsx](../../All%20Services/V-Eval-Web_Client/src/App.jsx)
+- `All Services/V-Eval-Web_Client/src/components/student/StudentPortalView.jsx`
+- `All Services/V-Eval-Web_Client/src/components/tools/CasioFx580Drawer.jsx`
+- `All Services/V-Eval-Web_Client/src/App.jsx`
 
 | Component | Công dụng cốt lõi |
 | :--- | :--- |
@@ -1975,10 +1986,10 @@ apiClient.interceptors.response.use(
 <summary>Thanh toán PayOS VietQR & Liên kết Phụ huynh–Học sinh (TuitionPaymentView, PayOsCheckoutModal, StudentParentLinkCard, ParentDashboardView)</summary>
 
 **Đường dẫn mã nguồn**:
-- [TuitionPaymentView.jsx](../../All%20Services/V-Eval-Web_Client/src/components/payment/TuitionPaymentView.jsx)
-- [PayOsCheckoutModal.jsx](../../All%20Services/V-Eval-Web_Client/src/components/modals/PayOsCheckoutModal.jsx)
-- [StudentParentLinkCard.jsx](../../All%20Services/V-Eval-Web_Client/src/components/dashboard/StudentParentLinkCard.jsx)
-- [ParentDashboardView.jsx](../../All%20Services/V-Eval-Web_Client/src/components/dashboard/ParentDashboardView.jsx)
+- `All Services/V-Eval-Web_Client/src/components/payment/TuitionPaymentView.jsx`
+- `All Services/V-Eval-Web_Client/src/components/modals/PayOsCheckoutModal.jsx`
+- `All Services/V-Eval-Web_Client/src/components/dashboard/StudentParentLinkCard.jsx`
+- `All Services/V-Eval-Web_Client/src/components/dashboard/ParentDashboardView.jsx`
 
 | Component | Công dụng cốt lõi |
 | :--- | :--- |
@@ -1992,9 +2003,9 @@ apiClient.interceptors.response.use(
 <summary>Quản trị Tài khoản Soft Delete, Quên mật khẩu OTP 6 ô & Kiểm thực Email DNS MX (AccountProvisioningView, ForgotPasswordModal, emailValidator)</summary>
 
 **Đường dẫn mã nguồn**:
-- [AccountProvisioningView.jsx](../../All%20Services/V-Eval-Web_Client/src/components/admin/AccountProvisioningView.jsx)
-- [ForgotPasswordModal.jsx](../../All%20Services/V-Eval-Web_Client/src/components/auth/ForgotPasswordModal.jsx)
-- [emailValidator.js](../../All%20Services/V-Eval-Web_Client/src/utils/emailValidator.js)
+- `All Services/V-Eval-Web_Client/src/components/admin/AccountProvisioningView.jsx`
+- `All Services/V-Eval-Web_Client/src/components/auth/ForgotPasswordModal.jsx`
+- `All Services/V-Eval-Web_Client/src/utils/emailValidator.js`
 
 | Component / Utility | Công dụng cốt lõi |
 | :--- | :--- |
@@ -2013,7 +2024,7 @@ apiClient.interceptors.response.use(
 <details>
 <summary>docker-compose.yml</summary>
 
-**Đường dẫn mã nguồn**: [docker-compose.yml](../../docker-compose.yml)
+**Đường dẫn mã nguồn**: `docker-compose.yml`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Đóng gói và chạy toàn bộ hệ sinh thái V-Eval trên môi trường container hóa đồng nhất giữa môi trường phát triển (Local) và máy chủ kiểm thử (Staging).
@@ -2055,7 +2066,7 @@ services:
 <details>
 <summary>pull.bat</summary>
 
-**Đường dẫn mã nguồn**: [Scripts/pull/pull.bat](../../Scripts/pull/pull.bat)
+**Đường dẫn mã nguồn**: `Scripts/pull/pull.bat`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Giúp lập trình viên chỉ cần chạy 1 lệnh duy nhất để cập nhật code mới nhất từ nhánh `develop` trên GitHub của System-Repo và cả 6 Microservices con.
@@ -2091,7 +2102,7 @@ echo [COMPLETED] All 6 services synchronized successfully.
 <details>
 <summary>push.bat</summary>
 
-**Đường dẫn mã nguồn**: [Scripts/push/push.bat](../../Scripts/push/push.bat)
+**Đường dẫn mã nguồn**: `Scripts/push/push.bat`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Chuẩn hóa quy trình commit và đẩy code lên GitHub theo đúng quy tắc Conventional Commits (`feat`, `fix`, `docs`, `test`, `refactor`), ngăn chặn việc vô tình đẩy file rác (`bin/`, `obj/`, `node_modules/`).
@@ -2121,7 +2132,7 @@ git push origin HEAD
 <details>
 <summary>run_local.bat</summary>
 
-**Đường dẫn mã nguồn**: [Scripts/run_local/run_local.bat](../../Scripts/run_local/run_local.bat)
+**Đường dẫn mã nguồn**: `Scripts/run_local/run_local.bat`
 
 #### 1. Bài toán Nghiệp vụ
 - **Mục tiêu**: Bật toàn bộ môi trường phát triển gồm 5 Backend API .NET 9 / Python FastAPI và 1 Frontend React Vite trong các cửa sổ terminal riêng biệt chỉ với 1 click.
