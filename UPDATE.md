@@ -1,13 +1,7 @@
 # CẬP NHẬT TIẾN ĐỘ HỆ THỐNG - V-EVAL CAPSTONE SYSTEM REPO
 
-## [29/11/2026] - Thiết Kế Lại UI Lịch Sử Thi Thử V-ACT, Sửa Đề 120 Câu, Toàn Màn Hình Zero-Scroll & Mở Ngay UI Sau Vi Phạm Lần 3
+## [01/12/2026] - Thiết Kế Lại Trang Đăng Nhập Tone Trắng – Xanh Tối Giản Theo `img/picture_login.png`
 
 - **V-Eval-Web_Client**:
-  - Thiết kế lại UI *Lịch sử làm bài ➔ Thi thử* với [MockExamHistoryTab.jsx](./All%20Services/V-Eval-Web_Client/src/components/diagnostic/MockExamHistoryTab.jsx), [StudentHistoryPage.jsx](./All%20Services/V-Eval-Web_Client/src/components/diagnostic/StudentHistoryPage.jsx), [AttemptAnswerReviewList.jsx](./All%20Services/V-Eval-Web_Client/src/components/common/AttemptAnswerReviewList.jsx) và [mockExam.js](./All%20Services/V-Eval-Web_Client/src/utils/mockExam.js): đồng bộ local + Backend (`mergeMockHistoryRecords`), thêm KPI & Hero Summary Banner, khử trùng lặp đáp án (`dedupeReviewQuestions`), sửa tràn ngang cụm câu hỏi và hiển thị `passageContent`.
-  - Hoàn thiện phòng thi thử V-ACT toàn màn hình không scroll và mở ngay UI khi thoát lần 3 (`MockAssessmentPage.jsx`, `ExamRoom.jsx`).
-  - Kiểm thử mới nhất: `node --test tests/*.test.js` đạt **127/127 Passed**; `npm run build` hoàn tất trong **2.08s** (`0` lỗi).
-- **V-Eval-Practice_Service**:
-  - Nạp đủ đề thi thử 120 câu qua `GetMilestoneQuizReadOnlyAsync`, bỏ fallback 10 câu giả, tự chữa lành phiên cũ, thêm `DeduplicateAnswers` trong [GetMockExamDetailQueryHandler.cs](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/MockExams/Queries/GetMockExamDetail/GetMockExamDetailQueryHandler.cs) và trả `PassageTitle`/`PassageContent`.
-  - Kiểm thử mới nhất: `dotnet test --no-restore` đạt **50/50 Passed**; `V-Eval-Practice_Service.API` build **0 lỗi, 0 cảnh báo**.
-- **V-Eval-Content_Service**:
-  - Sửa `GetMilestoneQuiz` tránh bẫy `Guid.Empty`, giữ đúng thứ tự `QuestionOrder` (`1..120`) và thời lượng thật `exam.DurationMinutes`. `dotnet test --no-restore` đạt **33/33 Passed**; build **0 lỗi**.
+  - Tách và đồng bộ màu Trắng – Xanh từ [picture_login.png](./img/picture_login.png) sang [login_exam_illustration.png](./All%20Services/V-Eval-Web_Client/src/assets/login_exam_illustration.png); thiết kế lại [WebLoginPage.jsx](./All%20Services/V-Eval-Web_Client/src/components/auth/WebLoginPage.jsx) & [LoginForm.jsx](./All%20Services/V-Eval-Web_Client/src/components/auth/LoginForm.jsx) theo bố cục Phương án 1 (khung nét cọ xanh + thẻ đăng nhập trắng nổi có viền và đổ bóng rõ) và loại bỏ toàn bộ khối nội dung không liên quan đến đăng nhập.
+  - Kiểm thử mới nhất: `node --test tests/*.test.js` đạt **127/127 Passed** (`0` lỗi, `0` bỏ qua); `npm run build` hoàn tất trong **1.69s** (`0` lỗi).
