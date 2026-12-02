@@ -60,6 +60,7 @@ services:
       - GOOGLE_API_KEYS=${GOOGLE_API_KEYS}
       - GEMINI_API_KEYS=${GEMINI_API_KEYS}
       - DATABASE_URL=${DATABASE_URL}
+      - CONTENT_DATABASE_URL=${CONTENT_DATABASE_URL:-}
       - API_HOST=0.0.0.0
       - API_PORT=8000
     restart: unless-stopped
