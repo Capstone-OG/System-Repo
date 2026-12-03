@@ -216,6 +216,43 @@ CREATE TABLE IF NOT EXISTS v_eval_content."Materials" (
 );
 COMMENT ON TABLE v_eval_content."Materials" IS 'Học liệu sư phạm chuẩn (nội dung, video, tệp) gắn với kỹ năng.';
 
+-- 16b. Bản nháp đề xuất chỉnh sửa SGK của Giáo viên & Lịch sử các phiên bản được Giám đốc Học thuật duyệt/lưu trữ.
+CREATE TABLE IF NOT EXISTS v_eval_content."TextbookRevisionDrafts" (
+    "revision_id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    "source_id" text NOT NULL,
+    "file_name" text NOT NULL DEFAULT '',
+    "subject_code" varchar(50) NOT NULL DEFAULT '',
+    "grade" integer NOT NULL DEFAULT 12,
+    "chapter_title" text NOT NULL DEFAULT '',
+    "lesson_title" text NOT NULL DEFAULT '',
+    "pattern_name" text NOT NULL DEFAULT '',
+    "target_key" text NOT NULL,
+    "skill_id" uuid,
+    "target_section" varchar(20) NOT NULL DEFAULT 'THEORY',
+    "version_number" integer NOT NULL DEFAULT 1,
+    "baseline_version_id" uuid,
+    "original_theory" text NOT NULL DEFAULT '',
+    "original_method" text NOT NULL DEFAULT '',
+    "proposed_theory" text NOT NULL DEFAULT '',
+    "proposed_method" text NOT NULL DEFAULT '',
+    "change_summary" text NOT NULL DEFAULT '',
+    "status" varchar(30) NOT NULL DEFAULT 'DRAFT',
+    "is_active" boolean NOT NULL DEFAULT false,
+    "teacher_id" uuid NOT NULL,
+    "teacher_name" text NOT NULL DEFAULT '',
+    "reviewed_by_director_id" uuid,
+    "director_name" text,
+    "review_notes" text,
+    "created_at" timestamptz NOT NULL DEFAULT now(),
+    "updated_at" timestamptz NOT NULL DEFAULT now(),
+    "submitted_at" timestamptz,
+    "reviewed_at" timestamptz
+);
+CREATE INDEX IF NOT EXISTS "idx_textbook_revisions_source_target" ON v_eval_content."TextbookRevisionDrafts" ("source_id", "target_key");
+CREATE INDEX IF NOT EXISTS "idx_textbook_revisions_status" ON v_eval_content."TextbookRevisionDrafts" ("status");
+CREATE INDEX IF NOT EXISTS "idx_textbook_revisions_teacher" ON v_eval_content."TextbookRevisionDrafts" ("teacher_id");
+COMMENT ON TABLE v_eval_content."TextbookRevisionDrafts" IS 'Bản nháp đề xuất chỉnh sửa SGK của Giáo viên và kho lưu trữ lịch sử các phiên bản cũ/mới (ARCHIVED / APPROVED / DRAFT / PENDING_REVIEW / REJECTED).';
+
 -- 17. Ngữ liệu đọc hiểu / dữ liệu khoa học dùng chung cho nhiều câu hỏi.
 CREATE TABLE IF NOT EXISTS v_eval_content."Passages" (
     "passage_id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
