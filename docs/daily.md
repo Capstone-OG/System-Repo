@@ -41,3 +41,7 @@
 ## [01/12/2026]
 - **Đồng nhất trang `Conceptual` trong [V_Eval_ERD.drawio](./SQL/V_Eval_ERD.drawio)**:
   - Loại bỏ thực thể `Aspiration` (ngoài phạm vi OS-01) và bổ sung 2 thực thể khái quát cho phân hệ AI (`AIKnowledge`, `AITutorSession`) kèm 4 liên kết chuẩn → `Conceptual` đạt `22` thực thể, `41` liên kết, `0` dangling edges; cả 3 tầng ERD (`Conceptual`, `Logical`, `Physical`) và `SQL.sql` khớp 100% với Supabase.
+
+
+## [03/12/2026]
+- Nâng cấp trọn bộ tính năng Đề xuất chỉnh sửa Sách Giáo Khoa cho vai trò Giáo viên / Giảng viên sang chế độ **Studio trực quan 3 phần** (Lý thuyết & Công thức, Ví dụ & Phương pháp, Câu hỏi & Bài tập) trên `V-Eval-Web_Client`, `V-Eval-Content_Service`, [SQL.sql](./docs/SQL/SQL.sql) và Supabase `v_eval_content`.

@@ -55,3 +55,7 @@ sequenceDiagram
 ## 4. Conclusion
 The Continuous Deployment system meets all architectural specifications, operational criteria, and security requirements.
 
+
+
+## [03/12/2026] End-to-End 3-Part Teacher Textbook Revision Studio Acceptance
+- Aligned [SQL.sql](./docs/SQL/SQL.sql), live Supabase `v_eval_content."TextbookRevisionDrafts"`, `V-Eval-Content_Service`, and `V-Eval-Web_Client` so Teachers/Lecturers can propose edits to Theory, Examples/Methods, and Exercises/Questions using the full visual Studio editor while keeping official textbook content isolated until Academic Director approval.
