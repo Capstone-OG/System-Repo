@@ -47,3 +47,6 @@ flowchart TD
 | **Tài liệu hướng dẫn toàn diện A-Z** | [docs/huong_dan_trien_khai_auto_cd_toan_dien.md](./huong_dan_trien_khai_auto_cd_toan_dien.md) | Hoàn thành (100%) | Đã biên soạn tài liệu chi tiết gồm kiến trúc, full câu lệnh từ A-Z, bảng đường dẫn tuyệt đối, chi tiết script và sổ tay xử lý sự cố. |
 | **Kiểm thử nghiệm thu thực tế** | Container `v_eval_web_client` & `veval-tunnel` | Hoàn thành (100%) | Đã chạy thử nghiệm script thực tế: `v_eval_web_client` rebuild và khởi động lại trơn tru trong 26s, `veval-tunnel` và các service khác duy trì liên tục không gián đoạn. |
 
+
+
+| 03/12/2026 | Teacher Textbook Revision Studio (All 3 Sections) & DB Schema Sync | Hoàn thành (100%) | Đồng bộ `original_exercises_json` & `proposed_exercises_json` trên SQL/Supabase + tích hợp full Studio vào cả 3 tab SGK và Modal đối chiếu cho Giáo viên & GĐ Học thuật |
