@@ -51,3 +51,5 @@
 - Khắc phục lỗi khóa cuộn dọc trong màn hình Studio full-screen (`V-Eval-Web_Client`: `CurriculumStudioEditor.jsx` & `TextbookStandardView.jsx`).
 
 - Tối ưu hiệu năng tải Sổ tay lỗi sai, tải Sách Giáo Khoa và chuyển nộp đề thi thử 120 câu sang chạy nền (thoát tab ngay lập tức) trên `V-Eval-Web_Client`.
+
+- Tách thêm 4 file SQL độc lập theo từng DB trong `docs/SQL/` (`db_1_identity.sql`, `db_2_content.sql`, `db_3_practice.sql`, `db_4_ai.sql`) khớp 59/59 bảng, 73/73 indexes và 0 khóa ngoại chéo DB.
