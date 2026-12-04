@@ -45,3 +45,9 @@
 
 ## [03/12/2026]
 - Nâng cấp trọn bộ tính năng Đề xuất chỉnh sửa Sách Giáo Khoa cho vai trò Giáo viên / Giảng viên sang chế độ **Studio trực quan 3 phần** (Lý thuyết & Công thức, Ví dụ & Phương pháp, Câu hỏi & Bài tập) trên `V-Eval-Web_Client`, `V-Eval-Content_Service`, [SQL.sql](./docs/SQL/SQL.sql) và Supabase `v_eval_content`.
+
+
+## [04/12/2026]
+- Khắc phục lỗi khóa cuộn dọc trong màn hình Studio full-screen (`V-Eval-Web_Client`: `CurriculumStudioEditor.jsx` & `TextbookStandardView.jsx`).
+
+- Tối ưu hiệu năng tải Sổ tay lỗi sai, tải Sách Giáo Khoa và chuyển nộp đề thi thử 120 câu sang chạy nền (thoát tab ngay lập tức) trên `V-Eval-Web_Client`.
