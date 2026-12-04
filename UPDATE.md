@@ -1,9 +1,11 @@
 # CẬP NHẬT TIẾN ĐỘ (UPDATE) - V-EVAL SYSTEM REPO
 
-## [05/12/2026] - Cập Nhật Web Client: Hoàn Thiện Phòng Thi Thử V-ACT, Báo Lỗi Không Gián Đoạn & Theo Dõi Câu Làm Nhanh `< 5s` Đa Vai Trò
+## [05/12/2026] - Đồng Bộ `PassageImageUrl` Thi Thử, Thiết Kế Lại Luyện Tập Quiz, Bộ Lọc Kho Đề & Sửa Lỗi Ảnh Studio
 
+- **V-Eval-Practice_Service**:
+  - Bổ sung ánh xạ `PassageImageUrl` trong `MockExamQuestionDto` và `StartMockExamCommandHandler` để ảnh cắt của ngữ liệu đọc hiểu hiển thị đầy đủ trong phòng thi thử 120 câu.
 - **V-Eval-Web_Client**:
-  - Sửa hiển thị biểu đồ cột/tròn (chống nhấp nháy `%`, tách chú thích không đè chữ), hình ảnh, bảng Markdown, công thức `\left[`/`\right]`, lọc chân trang PDF `HẾT ----...` và chặn đồ thị bậc 3 giả trên ngữ liệu Hóa/Lý/Sinh trong phòng thi thử 120 câu.
-  - Bổ sung nút `Báo lỗi` (`reportOnly`) trong phòng thi thử gửi về `POST /api/content/questions/{id}/flag` không làm gián đoạn bài thi và bật lại cờ bảo vệ phòng thi (`ENABLE_MOCK_EXAM_PROCTORING = true`).
-  - Triển khai theo dõi & lọc câu làm nhanh `< 5s` tối giản (icon đồng hồ vàng + tooltip mô tả) cho **Học sinh**, **Phụ huynh**, **Giảng viên**, **Quản lý cơ sở (Manager)** và **Giám đốc học thuật (Director)**.
-  - Kiểm thử: `16/16` unit tests (`mockExam.test.js`) đạt và `npm run build` thành công (`1.81s`, `0` lỗi).
+  - Thiết kế lại toàn bộ trang `Luyện tập Quiz` full-width với 2 chế độ `Tạo đề ngẫu nhiên` và `Kho đề có sẵn` (cột lọc trái theo loại đề/môn/số câu, làm đề theo giao diện `ExamRoomBody` không lock màn hình/không proctoring).
+  - Bổ sung bộ lọc tag (`Full Mock ĐGNL`, `Tổng hợp ĐGNL`, `Đầu vào`, `Luyện theo môn`, `Luyện chuyên đề`, `Quiz`) và lọc số lượng câu trong Kho Đề Thi (`ExamDatabaseModal.jsx`).
+  - Sửa lỗi mất ảnh cắt khi mở Studio sửa câu (`ExamStudioView.jsx`), lỗi chuỗi base64 trong Bản xem thử (`MathText.jsx`) và lỗi `Ctrl+V` dán ra 2 ảnh (`WordStyleFormulaCanvas.jsx`, `useExamWorkspaceController.js`).
+  - Kiểm thử: `npm run build` đạt `0` lỗi (`1.68s`).
