@@ -346,6 +346,11 @@ CREATE TABLE IF NOT EXISTS v_eval_enrollment."Courses" (
     "plan_type" varchar(20) NOT NULL DEFAULT 'STANDARD',
     "duration_weeks" integer NOT NULL,
     "tuition_fee" numeric(12,2) NOT NULL,
+    "total_sessions" integer NOT NULL DEFAULT 40,
+    "price_per_session" numeric(12,2) NOT NULL DEFAULT 300000,
+    "max_enrollment_progress_pct" numeric(5,2) NOT NULL DEFAULT 30.00,
+    "exempt_mastery_threshold" numeric(5,2) NOT NULL DEFAULT 0.85,
+    "progress_override_pct" numeric(5,2),
     "retake_policy" varchar(20) NOT NULL DEFAULT 'PAID',
     "retake_fee" numeric(12,2) NOT NULL DEFAULT 0,
     "max_class_size" integer NOT NULL DEFAULT 20,
@@ -374,6 +379,7 @@ CREATE TABLE IF NOT EXISTS v_eval_enrollment."CourseRegistrations" (
     "term_id" uuid,              -- FK vật lý -> v_eval_enrollment."AcademicTerms"(term_id)
     "previous_registration_id" uuid,
     "attempt_no" integer NOT NULL DEFAULT 1,
+    "target_score" integer,
     "status" varchar(30) NOT NULL DEFAULT 'PENDING_PAYMENT',
     "registered_at" timestamptz NOT NULL DEFAULT now(),
     "start_date" date,
@@ -392,6 +398,15 @@ CREATE TABLE IF NOT EXISTS v_eval_enrollment."Payments" (
     "parent_id" uuid NOT NULL,  -- FK* logic -> v_eval_identity."Parents"(parent_id)
     "payment_type" varchar(20) NOT NULL DEFAULT 'TUITION',
     "amount" numeric(12,2) NOT NULL,
+    "unit_price" numeric(12,2),
+    "total_sessions" integer,
+    "course_progress_pct" numeric(5,2),
+    "remaining_sessions" integer,
+    "exempt_sessions" integer,
+    "makeup_sessions" integer,
+    "payable_sessions" integer,
+    "target_score" integer,
+    "quote_breakdown_json" text,
     "method" varchar(30) NOT NULL DEFAULT 'PAYOS',
     "status" varchar(20) NOT NULL DEFAULT 'PENDING',
     "transaction_ref" varchar(100) UNIQUE,
@@ -1093,4 +1108,42 @@ CREATE INDEX IF NOT EXISTS "idx_knowledgevectorchunks_source_id" ON v_eval_ai."K
 CREATE INDEX IF NOT EXISTS "idx_pattern_exemplars_archetype" ON v_eval_ai."pattern_exemplars"("archetype_pattern_id");
 CREATE INDEX IF NOT EXISTS "idx_pattern_traps_archetype" ON v_eval_ai."pattern_traps"("archetype_pattern_id");
 CREATE INDEX IF NOT EXISTS "idx_ai_tutor_logs_student_question" ON v_eval_ai."ai_tutor_interaction_logs"("student_id", "question_id");
+
+-- 59. Đề xuất chuyển lên nhóm/lớp Nâng cao tự động khi bài test định kỳ đạt làm chủ > 80% (Core Flow 2 -> Flow 3).
+CREATE TABLE IF NOT EXISTS v_eval_practice."ClassPromotionRecommendations" (
+    "recommendation_id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    "student_id" uuid NOT NULL,
+    "current_class_id" uuid NOT NULL,
+    "target_class_id" uuid,
+    "domain_code" varchar(50),
+    "source_submission_id" uuid,
+    "mastery_score" double precision NOT NULL,
+    "threshold_score" double precision NOT NULL DEFAULT 0.80,
+    "reason" text NOT NULL,
+    "status" varchar(30) NOT NULL DEFAULT 'PENDING',
+    "reviewed_by" uuid,
+    "reviewed_at" timestamptz,
+    "review_notes" text,
+    "created_at" timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT "fk_classpromotionrecommendations_current_class_id" FOREIGN KEY ("current_class_id") REFERENCES v_eval_practice."Classes"("class_id") ON DELETE CASCADE,
+    CONSTRAINT "fk_classpromotionrecommendations_target_class_id" FOREIGN KEY ("target_class_id") REFERENCES v_eval_practice."Classes"("class_id") ON DELETE SET NULL,
+    CHECK (status IN ('PENDING','APPROVED','DISMISSED'))
+);
+COMMENT ON TABLE v_eval_practice."ClassPromotionRecommendations" IS 'Đề xuất nâng lên nhóm/lớp Nâng cao sau các bài test định kỳ đạt mức làm chủ > 80%.';
+
+CREATE INDEX IF NOT EXISTS "idx_classpromotionrecommendations_student_status" ON v_eval_practice."ClassPromotionRecommendations"("student_id", "status");
+CREATE INDEX IF NOT EXISTS "idx_classpromotionrecommendations_class_status" ON v_eval_practice."ClassPromotionRecommendations"("current_class_id", "status");
+
+-- Seed khóa học đợt trước đã quá hạn ghép ngang (tiến độ 80% > trần 30%) phục vụ kiểm chứng chốt chặn tuyển sinh trên UI.
+INSERT INTO v_eval_enrollment."Courses"
+    ("campus_id", "code", "name", "plan_type", "duration_weeks", "tuition_fee", "total_sessions", "price_per_session", "max_enrollment_progress_pct", "exempt_mastery_threshold", "progress_override_pct", "max_class_size", "is_active")
+SELECT '3fa85f64-5717-4562-b3fc-2c963f66afa6'::uuid, 'DGNL-THANG7-TD', 'Khóa Luyện thi ĐGNL Tháng 7 (Thủ Đức)', 'STANDARD', 14, 12000000.00, 40, 300000.00, 30.00, 0.85, 80.00, 15, true
+WHERE EXISTS (SELECT 1 FROM v_eval_enrollment."Courses" WHERE "campus_id" = '3fa85f64-5717-4562-b3fc-2c963f66afa6'::uuid)
+ON CONFLICT ("code") DO NOTHING;
+
+INSERT INTO v_eval_enrollment."Courses"
+    ("campus_id", "code", "name", "plan_type", "duration_weeks", "tuition_fee", "total_sessions", "price_per_session", "max_enrollment_progress_pct", "exempt_mastery_threshold", "progress_override_pct", "max_class_size", "is_active")
+SELECT '4ba85f64-5717-4562-b3fc-2c963f66afa7'::uuid, 'DGNL-THANG7-Q10', 'Khóa Luyện thi ĐGNL Tháng 7 (Quận 10)', 'STANDARD', 14, 12000000.00, 40, 300000.00, 30.00, 0.85, 80.00, 15, true
+WHERE EXISTS (SELECT 1 FROM v_eval_enrollment."Courses" WHERE "campus_id" = '4ba85f64-5717-4562-b3fc-2c963f66afa7'::uuid)
+ON CONFLICT ("code") DO NOTHING;
 
