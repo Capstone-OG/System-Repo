@@ -1,6 +1,9 @@
 # UPDATE LOG - V-EVAL SYSTEM REPO
 
-## [04/12/2026] Tối ưu tốc độ Server Cache (`V-Eval-Ai_Engine`) & Frontend (`V-Eval-Web_Client`) + Studio Giáo viên
+## [04/12/2026] Tối ưu tốc độ Server Cache (`V-Eval-Ai_Engine`) & Frontend (`V-Eval-Web_Client`) + Luồng 2 Học Phí PayOS & Xếp Lớp K-Means (`V-Eval-Practice_Service`)
+- **Backend (`V-Eval-Practice_Service` + [SQL.sql](./docs/SQL/SQL.sql))**:
+  - Mở rộng `Courses`, `CourseRegistrations`, `Payments` và bổ sung bảng `v_eval_practice."ClassPromotionRecommendations"` trong [SQL.sql](./docs/SQL/SQL.sql), kèm `PracticeFlow2SchemaEnsurer`.
+  - Triển khai [TuitionQuoteCalculator.cs](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Payments/TuitionQuoteCalculator.cs), [TuitionQuoteService.cs](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/Services/TuitionQuoteService.cs), [PaymentsController.cs](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/PaymentsController.cs) (`GET quote`, `GET quotes`, khóa Quote Snapshot ở PayOS & chặn ghép ngang `> 30%`), [GenerateRoadmapCommandHandler.cs](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Roadmaps/Commands/GenerateRoadmap/GenerateRoadmapCommandHandler.cs) (lược bỏ node `>= 85%`), xếp lớp K-Means Centroid khi kích hoạt Webhook, và [ClassPromotionService.cs](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Infrastructure/Services/ClassPromotionService.cs) đề xuất chuyển nhóm Nâng cao khi test định kỳ `> 80%` (`dotnet test` **71/71 Passed**, API build **0 Warning(s), 0 Error(s)**).
 - **Backend (`V-Eval-Ai_Engine`)**: Bổ sung `IMemoryCache` 15 phút cho `GET /api/ai-engine/textbooks/sources` và `GET /api/ai-engine/textbooks/chunks/{sourceId}` (tự động invalidate khi nạp/xóa SGK).
 - **Frontend (`V-Eval-Web_Client`)**:
   - Gỡ bỏ hoàn toàn fallback preset/mock khi đang tải (chỉ hiển thị dữ liệu thật từ DB hoặc cache dữ liệu thật).
