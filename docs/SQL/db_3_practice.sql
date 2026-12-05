@@ -469,6 +469,16 @@ CREATE TABLE IF NOT EXISTS v_eval_practice."SystemAlerts" (
     "resolution_notes" text,
     "resolved_at" timestamptz,
     "created_at" timestamptz DEFAULT now(),
+    "escalated_at" timestamptz,
+    "escalated_by" uuid,
+    "escalation_notes" text,
+    "counseling_date" timestamptz,
+    "counseling_format" varchar(30),
+    "counseling_location" text,
+    "proposed_target_score" integer,
+    "counseling_status" varchar(30),
+    "parent_confirmed_at" timestamptz,
+    "parent_notes" text,
     CHECK (alert_type IN ('GREEN','YELLOW','RED','UNREALISTIC_GOAL'))
 );
 COMMENT ON TABLE v_eval_practice."SystemAlerts" IS 'Cảnh báo sớm nhiều cấp cho học sinh.';
