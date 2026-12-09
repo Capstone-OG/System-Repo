@@ -54,8 +54,10 @@
 
 - Tách thêm 4 file SQL độc lập theo từng DB trong `docs/SQL/` (`db_1_identity.sql`, `db_2_content.sql`, `db_3_practice.sql`, `db_4_ai.sql`) khớp 59/59 bảng, 73/73 indexes và 0 khóa ngoại chéo DB.
 
-
 ## [09/12/2026]
+- **Hệ Số Phân Biệt IRT (`item_discrimination_a`) End-to-End Phase 1–4**:
+  - Đồng bộ [SQL.sql](./SQL/SQL.sql) và [db_2_content.sql](./SQL/db_2_content.sql) (`item_discrimination_a double precision NOT NULL DEFAULT 1.2`, `discrimination_reason text`).
+  - Triển khai trọn luồng 4 mốc mặc định (`0.65 / 1.20 / 1.55 / 1.85`) và hiệu chỉnh thủ công `[0.35, 2.50]` xuyên suốt `V-Eval-Ai_Engine` (`dotnet test` **76/76**, `pytest` **52/52**), `V-Eval-Content_Service` (**54/54**), `V-Eval-Web_Client` (`node --test` **236/236**, `vite build` **1.93s**, gồm cả tab `Cài đặt` & `Câu hỏi (1)` trong Studio Sửa Từng Câu) và `V-Eval-Practice_Service` (**108/108**).
 - **Chuẩn hóa Nhóm A trên tab `1. Conceptual` ([V_Eval_ERD.drawio](./SQL/md%20file/V_Eval_ERD.drawio))**:
   - Đổi `ExamSubmission -> ExamAttempt`, `SubmissionAnswer -> AttemptAnswer`, `ClassPromotion -> PromotionRequest`, `ReadinessAssessment -> StudentReadiness`; bổ sung `ClassEnrollment`, `StageProgress`, `LearningProfile`, `Schedule`, `ReadinessStandard` — đạt **33 thực thể / 57 dây** (`0` thực thể trơ, `0` dây chéo, `0` đè bảng).
 - **V-Eval-Practice_Service**: Triển khai endpoint `GET /api/practice/roadmaps/my-roadmap/dag` (có `IMemoryCache`, `TarjanCycleDetector`, chia nhánh theo `(SubjectName, GradeLevel)`, mặc định `MATH`) và cơ chế **Mở rộng lân cận ±1** (`Tiên quyết → Lỗ hổng < 85% → Kế tiếp`) + DFS reachability guard chặn tuyệt đối mọi chu trình độ dài `2..N` (`dotnet build` **0 Warning(s), 0 Error(s)**).

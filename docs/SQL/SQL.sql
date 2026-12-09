@@ -270,6 +270,8 @@ CREATE TABLE IF NOT EXISTS v_eval_content."Questions" (
     "skill_id" uuid NOT NULL,
     "passage_id" uuid,
     "difficulty_level" integer NOT NULL,
+    "item_discrimination_a" double precision NOT NULL DEFAULT 1.2,
+    "discrimination_reason" text,
     "content_latex" text NOT NULL,
     "option_a" text NOT NULL,
     "option_b" text NOT NULL,
@@ -283,7 +285,8 @@ CREATE TABLE IF NOT EXISTS v_eval_content."Questions" (
     "flagged_at" timestamptz,
     CONSTRAINT "fk_questions_skill_id" FOREIGN KEY ("skill_id") REFERENCES v_eval_content."Skills"("skill_id") ON DELETE RESTRICT,
     CONSTRAINT "fk_questions_passage_id" FOREIGN KEY ("passage_id") REFERENCES v_eval_content."Passages"("passage_id") ON DELETE SET NULL,
-    CHECK (difficulty_level BETWEEN 1 AND 4),
+    CHECK (difficulty_level BETWEEN 1 AND 6),
+    CHECK (item_discrimination_a >= 0.2 AND item_discrimination_a <= 3.0),
     CHECK (correct_option IN ('A','B','C','D'))
 );
 COMMENT ON TABLE v_eval_content."Questions" IS 'Ngân hàng câu hỏi trắc nghiệm chuẩn hóa, 4 mức độ khó, hỗ trợ gắn cờ kiểm định chất lượng.';
