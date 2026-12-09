@@ -50,4 +50,4 @@ flowchart TD
 
 
 | 03/12/2026 | Teacher Textbook Revision Studio (All 3 Sections) & DB Schema Sync | Hoàn thành (100%) | Đồng bộ `original_exercises_json` & `proposed_exercises_json` trên SQL/Supabase + tích hợp full Studio vào cả 3 tab SGK và Modal đối chiếu cho Giáo viên & GĐ Học thuật |
-| 09/12/2026 | End-to-End IRT Item Discrimination (`0.65 / 1.20 / 1.55 / 1.85`, `[0.35, 2.50]`) | Hoàn thành (100%) | Đồng bộ `SQL.sql` & `db_2_content.sql` + AI Engine parser/generator + Content REST/gRPC + Web Client Studio UI + Practice IRT/ZPD (`54/54`, `76/76`, `52/52`, `108/108`, `235/235`) |
+| 09/12/2026 | End-to-End IRT Item Discrimination (`0.65 / 1.20 / 1.55 / 1.85`, `[0.35, 2.50]`) | Hoàn thành (100%) | Đồng bộ `SQL.sql` & `db_2_content.sql` + AI Engine parser/generator + Content REST/gRPC + Web Client Studio UI (kể cả `Studio Sửa Từng Câu` tab `Cài đặt` & `Câu hỏi mẫu`) + Practice IRT/ZPD (`54/54`, `76/76`, `52/52`, `108/108`, `236/236`) |
