@@ -1,6 +1,6 @@
 # CẬP NHẬT TIẾN ĐỘ (UPDATE) - V-EVAL SYSTEM REPO
 
-## [09/12/2026] - Triển Khai Trọn Bộ Hệ Số Phân Biệt IRT (`item_discrimination_a`) Từ AI Parser → CSDL → Giám Đốc UI → Chẩn Đoán & ZPD (Phase 1–4)
+## [09/12/2026] - Hệ Số Phân Biệt IRT (`item_discrimination_a`) Phase 1–4 & Tab Đồ Thị DAG Tương Tác
 
 - **Phase 1 — CSDL & Content Service ([`SQL.sql`](./docs/SQL/SQL.sql), [`db_2_content.sql`](./docs/SQL/db_2_content.sql), [`ItemDiscrimination.cs`](./All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.Domain/Constants/ItemDiscrimination.cs), [`ContentGrpcService.cs`](./All%20Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Services/ContentGrpcService.cs))**:
   - Bổ sung `item_discrimination_a` (`DEFAULT 1.2`, kiểm tra `[0.2, 3.0]`) và `discrimination_reason` trên bảng `v_eval_content."Questions"`, kèm `ALTER TABLE ... ADD COLUMN IF NOT EXISTS` idempotent khi khởi động API.
@@ -11,3 +11,5 @@
   - Tích hợp 4 nút chọn nhanh `0.65 / 1.20 / 1.55 / 1.85` kèm ô nhập tay `[0.35, 2.50]` và lý do phân hóa trên toàn bộ thẻ đề thi, Question Studio, AI Bloom Generator, Studio Sửa Từng Câu (`Cài đặt` & `Câu hỏi mẫu`) và Bảng kiểm duyệt câu bị báo lỗi (`node --test` **236/236 pass**, targeted `oxlint --quiet` **0 errors**, `vite build` **1.93s**).
 - **Phase 4 — Chẩn Đoán IRT Đầu Vào & Chọn Câu ZPD ([`diagnostic_engine.py`](./All%20Services/V-Eval-Ai_Engine/rag-service/diagnostic_engine.py), [`ZpdQuestionSelector.cs`](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Common/Adaptive/ZpdQuestionSelector.cs), [`SubmitDiagnosticCommandHandler.cs`](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/DiagnosticSubmissions/Commands/SubmitDiagnostic/SubmitDiagnosticCommandHandler.cs))**:
   - Truyền `item_discrimination_a` thật từ Content gRPC -> Practice Service (`Diagnostic`, `ZPD GetNextQuestion`, `BKT SubmitAnswer`) -> Python `diagnostic_engine.py` (giữ nguyên phạt khoanh vội `< 5s` về `a = 0.1`), đồng bộ thang Logistic Baker `` `P = 1 / (1 + e^(-a(theta - b)))` `` trong `ZpdQuestionSelector` (`dotnet test` Practice **108/108 Passed**, `pytest` **52/52 Passed**).
+- **Đồng Bộ Tab Đồ Thị DAG Tương Tác (`origin/develop` — [`RoadmapDagSkillTree.jsx`](./All%20Services/V-Eval-Web_Client/src/components/roadmap/RoadmapDagSkillTree.jsx), [`ConnectedRoadmapPage.jsx`](./All%20Services/V-Eval-Web_Client/src/components/roadmap/ConnectedRoadmapPage.jsx))**:
+  - Hợp nhất tab **`Sơ đồ DAG`** chia 4 khối môn ĐGNL, đồ thị Topological kéo thả/zoom, Node Detail Inspector và cập nhật ERD `Conceptual`.
