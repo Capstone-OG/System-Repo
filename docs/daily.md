@@ -53,3 +53,10 @@
 - Tối ưu hiệu năng tải Sổ tay lỗi sai, tải Sách Giáo Khoa và chuyển nộp đề thi thử 120 câu sang chạy nền (thoát tab ngay lập tức) trên `V-Eval-Web_Client`.
 
 - Tách thêm 4 file SQL độc lập theo từng DB trong `docs/SQL/` (`db_1_identity.sql`, `db_2_content.sql`, `db_3_practice.sql`, `db_4_ai.sql`) khớp 59/59 bảng, 73/73 indexes và 0 khóa ngoại chéo DB.
+
+
+## [09/12/2026]
+- **Chuẩn hóa Nhóm A trên tab `1. Conceptual` ([V_Eval_ERD.drawio](./SQL/md%20file/V_Eval_ERD.drawio))**:
+  - Đổi `ExamSubmission -> ExamAttempt`, `SubmissionAnswer -> AttemptAnswer`, `ClassPromotion -> PromotionRequest`, `ReadinessAssessment -> StudentReadiness`; bổ sung `ClassEnrollment`, `StageProgress`, `LearningProfile`, `Schedule`, `ReadinessStandard` — đạt **33 thực thể / 57 dây** (`0` thực thể trơ, `0` dây chéo, `0` đè bảng).
+- **V-Eval-Practice_Service**: Triển khai endpoint `GET /api/practice/roadmaps/my-roadmap/dag` (có `IMemoryCache`, `TarjanCycleDetector`, chia nhánh theo `(SubjectName, GradeLevel)`, mặc định `MATH`) và cơ chế **Mở rộng lân cận ±1** (`Tiên quyết → Lỗ hổng < 85% → Kế tiếp`) + DFS reachability guard chặn tuyệt đối mọi chu trình độ dài `2..N` (`dotnet build` **0 Warning(s), 0 Error(s)**).
+- **V-Eval-Web_Client**: Hoàn thiện sơ đồ DAG toàn màn hình (mặc định miền `Toán học`, zoom `100%`, cuộn zoom theo tâm con trỏ, kéo chuột phải, Inspector tối giản, lý do mở khóa rõ ràng, KaTeX inline) và tái thiết kế màn học 4 bước [PlarNodeStudioPanel.jsx](../All%20Services/V-Eval-Web_Client/src/components/roadmap/PlarNodeStudioPanel.jsx) gọn tinh tế dùng chung cho cả lộ trình cá nhân & khung chuẩn (`npm run build` **1.74s**, `0` lỗi).
