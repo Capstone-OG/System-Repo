@@ -53,3 +53,8 @@
 - Tối ưu hiệu năng tải Sổ tay lỗi sai, tải Sách Giáo Khoa và chuyển nộp đề thi thử 120 câu sang chạy nền (thoát tab ngay lập tức) trên `V-Eval-Web_Client`.
 
 - Tách thêm 4 file SQL độc lập theo từng DB trong `docs/SQL/` (`db_1_identity.sql`, `db_2_content.sql`, `db_3_practice.sql`, `db_4_ai.sql`) khớp 59/59 bảng, 73/73 indexes và 0 khóa ngoại chéo DB.
+
+## [09/12/2026]
+- **Hệ Số Phân Biệt IRT (`item_discrimination_a`) End-to-End Phase 1–4**:
+  - Đồng bộ [SQL.sql](./SQL/SQL.sql) và [db_2_content.sql](./SQL/db_2_content.sql) (`item_discrimination_a double precision NOT NULL DEFAULT 1.2`, `discrimination_reason text`).
+  - Triển khai trọn luồng 4 mốc mặc định (`0.65 / 1.20 / 1.55 / 1.85`) và hiệu chỉnh thủ công `[0.35, 2.50]` xuyên suốt `V-Eval-Ai_Engine` (`dotnet test` **76/76**, `pytest` **52/52**), `V-Eval-Content_Service` (**54/54**), `V-Eval-Web_Client` (`node --test` **235/235**, `vite build` **1.63s**) và `V-Eval-Practice_Service` (**108/108**).

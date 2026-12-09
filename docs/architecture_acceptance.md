@@ -59,3 +59,7 @@ The Continuous Deployment system meets all architectural specifications, operati
 
 ## [03/12/2026] End-to-End 3-Part Teacher Textbook Revision Studio Acceptance
 - Aligned [SQL.sql](./docs/SQL/SQL.sql), live Supabase `v_eval_content."TextbookRevisionDrafts"`, `V-Eval-Content_Service`, and `V-Eval-Web_Client` so Teachers/Lecturers can propose edits to Theory, Examples/Methods, and Exercises/Questions using the full visual Studio editor while keeping official textbook content isolated until Academic Director approval.
+
+## [09/12/2026] End-to-End Per-Item IRT Discrimination (`item_discrimination_a`) Architecture Acceptance (Phase 1–4)
+- **Unified Psychometric Scale**: Standardized on Baker's Logistic metric with 4 AI/UI anchor tiers (`0.65` LOW / `1.20` STANDARD / `1.55` HIGH / `1.85` VERY_HIGH) and manual director overrides bounded in `[0.35, 2.50]` (preserving `< 5s` rapid-guess discount to `a = 0.1` in `diagnostic_engine.py`), removing the prior `1.7` vs `1.0` metric mismatch between Practice ZPD and Python MAP estimation.
+- **Cross-Service Verification**: Content (`54/54`), AI Engine .NET (`76/76`), AI Engine Python (`52/52`), Practice (`108/108`), and Web Client (`235/235` + `vite build` `1.63s`) all passed after final edits.
