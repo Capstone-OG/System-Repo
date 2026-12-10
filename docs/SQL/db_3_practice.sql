@@ -277,6 +277,7 @@ CREATE TABLE IF NOT EXISTS v_eval_practice."ClassGroups" (
     "assigned_worksheet_id" varchar(100),
     "assigned_worksheet_title" varchar(255),
     "worksheet_assigned_at" timestamptz,
+    "remedial_schedule_json" text,
     "created_at" timestamptz DEFAULT now(),
     CONSTRAINT "fk_classgroups_class_id" FOREIGN KEY ("class_id") REFERENCES v_eval_practice."Classes"("class_id") ON DELETE CASCADE
 );
@@ -367,8 +368,14 @@ CREATE TABLE IF NOT EXISTS v_eval_practice."RoadmapNodes" (
     "quiz_score" double precision DEFAULT 0.0,
     "is_quiz_passed" boolean DEFAULT false,
     "daily_exam_id" uuid, -- FK* logic -> v_eval_content."MockExams"(exam_id) Đề kiểm tra chốt chặng của ngày
+    "source_type" varchar(30) NOT NULL DEFAULT 'DIAGNOSTIC',
+    "is_prescription_boost" boolean NOT NULL DEFAULT false,
+    "reopened_count" integer NOT NULL DEFAULT 0,
+    "last_reopened_at" timestamptz,
     CONSTRAINT "fk_roadmapnodes_roadmap_id" FOREIGN KEY ("roadmap_id") REFERENCES v_eval_practice."LearningRoadmaps"("roadmap_id") ON DELETE CASCADE,
-    CHECK (status IN ('LOCKED','UNLOCKED','COMPLETED'))
+    CONSTRAINT "uq_roadmapnodes_roadmap_skill" UNIQUE ("roadmap_id", "skill_id"),
+    CHECK (status IN ('LOCKED','UNLOCKED','COMPLETED')),
+    CHECK (source_type IN ('DIAGNOSTIC','PRESCRIPTION','CURRICULUM','TEACHER_ADDED'))
 );
 COMMENT ON TABLE v_eval_practice."RoadmapNodes" IS 'Từng chặng của lộ trình, tích hợp học liệu (video), quiz và bài kiểm tra chốt chặng (daily_exam_id).';
 
@@ -389,7 +396,9 @@ CREATE TABLE IF NOT EXISTS v_eval_practice."StageProgress" (
     "learned_summary" text,
     "mistake_notes" text,
     "preview_submission_json" text,
+    "attempt_no" integer NOT NULL DEFAULT 1,
     CONSTRAINT "fk_stageprogress_roadmap_node_id" FOREIGN KEY ("roadmap_node_id") REFERENCES v_eval_practice."RoadmapNodes"("node_id") ON DELETE CASCADE,
+    CONSTRAINT "uq_stageprogress_student_node_attempt" UNIQUE ("student_id", "roadmap_node_id", "attempt_no"),
     CHECK (current_step IN ('PREVIEW','LEARN','APPLY','REFLECT')),
     CHECK (status IN ('IN_PROGRESS','COMPLETED','REMEDIAL_NEEDED'))
 );
@@ -481,7 +490,23 @@ CREATE TABLE IF NOT EXISTS v_eval_practice."SystemAlerts" (
     "parent_notes" text,
     CHECK (alert_type IN ('GREEN','YELLOW','RED','UNREALISTIC_GOAL'))
 );
-COMMENT ON TABLE v_eval_practice."SystemAlerts" IS 'Cảnh báo sớm nhiều cấp cho học sinh.';
+COMMENT ON TABLE v_eval_practice."SystemAlerts" IS 'Cảnh báo sớm học vụ 3 cấp và quy trình họp 3 bên cho học sinh.';
+
+-- 44a. Thông báo hệ thống chung tách biệt khỏi Cảnh báo học vụ 3 cấp (gửi tới mọi vai trò người dùng).
+CREATE TABLE IF NOT EXISTS v_eval_practice."Notifications" (
+    "notification_id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    "recipient_user_id" uuid NOT NULL,  -- FK* logic -> v_eval_identity."Users"(user_id)
+    "category" varchar(40) NOT NULL DEFAULT 'SYSTEM',
+    "title" varchar(255) NOT NULL,
+    "body" text NOT NULL,
+    "reference_type" varchar(50),
+    "reference_id" uuid,
+    "is_read" boolean NOT NULL DEFAULT false,
+    "read_at" timestamptz,
+    "created_at" timestamptz NOT NULL DEFAULT now(),
+    CHECK (category IN ('ROADMAP','SCHEDULE','WORKSHEET','PAYMENT','EARLY_WARNING','SYSTEM'))
+);
+COMMENT ON TABLE v_eval_practice."Notifications" IS 'Thông báo hệ thống chung cho mọi vai trò người dùng (lộ trình, lịch học, phiếu bài tập, học phí).';
 
 -- 44b. Tổng hợp bản đồ nhiệt năng lực theo từng kỹ năng của lớp học.
 CREATE TABLE IF NOT EXISTS v_eval_practice."ClassHeatmapSummaries" (
@@ -536,6 +561,27 @@ CREATE TABLE IF NOT EXISTS v_eval_practice."ScorePredictions" (
     "created_at" timestamptz DEFAULT now()
 );
 COMMENT ON TABLE v_eval_practice."ScorePredictions" IS 'Dự báo khoảng điểm tin cậy 95% SEM và toa thuốc bù điểm Knapsack của học sinh.';
+
+-- 44d2. Các chuyên đề trong Toa bù điểm 0/1 Knapsack nối trực tiếp sang kỹ năng và chặng học P-L-A-R.
+CREATE TABLE IF NOT EXISTS v_eval_practice."ScorePrescriptions" (
+    "prescription_item_id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    "prediction_id" uuid NOT NULL,
+    "student_id" uuid NOT NULL,         -- FK* logic -> v_eval_identity."Students"(student_id)
+    "skill_id" uuid NOT NULL,           -- FK* logic -> v_eval_content."Skills"(skill_id)
+    "roadmap_node_id" uuid,             -- FK -> v_eval_practice."RoadmapNodes"(node_id)
+    "estimated_hours" numeric(4,1) NOT NULL DEFAULT 1.5,
+    "expected_score_gain" integer NOT NULL DEFAULT 0,
+    "priority_rank" integer NOT NULL DEFAULT 1,
+    "status" varchar(30) NOT NULL DEFAULT 'PENDING',
+    "added_to_roadmap_at" timestamptz,
+    "resolved_at" timestamptz,
+    "created_at" timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT "fk_scoreprescriptions_prediction_id" FOREIGN KEY ("prediction_id") REFERENCES v_eval_practice."ScorePredictions"("prediction_id") ON DELETE CASCADE,
+    CONSTRAINT "fk_scoreprescriptions_roadmap_node_id" FOREIGN KEY ("roadmap_node_id") REFERENCES v_eval_practice."RoadmapNodes"("node_id") ON DELETE SET NULL,
+    CONSTRAINT "uq_scoreprescriptions_prediction_skill" UNIQUE ("prediction_id", "skill_id"),
+    CHECK (status IN ('PENDING','IN_ROADMAP','IN_PROGRESS','RESOLVED','DISMISSED'))
+);
+COMMENT ON TABLE v_eval_practice."ScorePrescriptions" IS 'Từng chuyên đề trong Toa bù điểm 0/1 Knapsack, nối trực tiếp vào chặng học P-L-A-R trên Lộ trình cá nhân hóa.';
 
 -- 44e. Chỉ số sẵn sàng thi ĐGNL, độ phủ kỹ năng và chuỗi ngày học của học sinh.
 CREATE TABLE IF NOT EXISTS v_eval_practice."StudentReadinessMetrics" (
@@ -701,5 +747,9 @@ CREATE INDEX IF NOT EXISTS "idx_cohortoutcomesummaries_campus_id" ON v_eval_outc
 CREATE INDEX IF NOT EXISTS "idx_classheatmapsummaries_class_id" ON v_eval_practice."ClassHeatmapSummaries"("class_id");
 CREATE INDEX IF NOT EXISTS "idx_classskillheatmaps_class_student" ON v_eval_practice."ClassSkillHeatmaps"("class_id", "student_id");
 CREATE INDEX IF NOT EXISTS "idx_scorepredictions_student_id" ON v_eval_practice."ScorePredictions"("student_id");
+CREATE INDEX IF NOT EXISTS "idx_notifications_recipient_read" ON v_eval_practice."Notifications"("recipient_user_id", "is_read");
+CREATE INDEX IF NOT EXISTS "idx_scoreprescriptions_student_status" ON v_eval_practice."ScorePrescriptions"("student_id", "status");
+CREATE INDEX IF NOT EXISTS "idx_scoreprescriptions_roadmap_node_id" ON v_eval_practice."ScorePrescriptions"("roadmap_node_id");
+CREATE INDEX IF NOT EXISTS "idx_roadmapnodes_source_type" ON v_eval_practice."RoadmapNodes"("roadmap_id", "source_type");
 CREATE INDEX IF NOT EXISTS "idx_classpromotionrecommendations_student_status" ON v_eval_practice."ClassPromotionRecommendations"("student_id", "status");
 CREATE INDEX IF NOT EXISTS "idx_classpromotionrecommendations_class_status" ON v_eval_practice."ClassPromotionRecommendations"("current_class_id", "status");
