@@ -63,3 +63,7 @@ The Continuous Deployment system meets all architectural specifications, operati
 ## [09/12/2026] End-to-End Per-Item IRT Discrimination (`item_discrimination_a`) Architecture Acceptance (Phase 1–4)
 - **Unified Psychometric Scale**: Standardized on Baker's Logistic metric with 4 AI/UI anchor tiers (`0.65` LOW / `1.20` STANDARD / `1.55` HIGH / `1.85` VERY_HIGH) and manual director overrides bounded in `[0.35, 2.50]` (preserving `< 5s` rapid-guess discount to `a = 0.1` in `diagnostic_engine.py`), removing the prior `1.7` vs `1.0` metric mismatch between Practice ZPD and Python MAP estimation.
 - **Cross-Service Verification**: Content (`54/54`), AI Engine .NET (`76/76`), AI Engine Python (`52/52`), Practice (`108/108`), and Web Client (`236/236` + `vite build` `1.93s`) all passed after final edits.
+
+## [10/12/2026] Diagnostic UI Percentage Consistency (`DiagnosticSkillProfile` vs `DiagnosticSkillOverviewCard`)
+- **UI-Only Alignment**: Updated `V-Eval-Web_Client` (`resolveProfileSkillMetrics` & `resolveProfileGroupAveragePct` in `diagnosticDisplay.js` + `DiagnosticSkillProfile.jsx`) so measured skills report empirical `accuracyPercentage` (`0%` / `100%`) and section summaries compute `correctCount / totalQuestions` (`18/24 = 75%`), matching `Tổng quan` while preserving Backend BKT `[0.05, 0.98]` clamping for adaptive routing.
+- **Verification**: `node --test` **241/241** (`0` failed, `0` skipped), targeted `npx oxlint --quiet` **0 errors**, `npm run build` (`vite build`) **3.12s**.
