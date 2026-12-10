@@ -1,11 +1,7 @@
 # CẬP NHẬT TIẾN ĐỘ (UPDATE) - V-EVAL SYSTEM REPO
 
-## [09/12/2026] - Mở Rộng Lân Cận ±1 Trên DAG, Tinh Gọn Sơ Đồ DAG & Màn Học 4 Bước, Chuẩn Hóa Conceptual ERD & Đồng Bộ `origin/develop`
-
-- **V-Eval-Practice_Service ([`GenerateRoadmapCommandHandler.cs`](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Roadmaps/Commands/GenerateRoadmap/GenerateRoadmapCommandHandler.cs), [`GetMyRoadmapDagQueryHandler.cs`](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.Application/Features/Roadmaps/Queries/GetMyRoadmapDag/GetMyRoadmapDagQueryHandler.cs), [`RoadmapsController.cs`](./All%20Services/V-Eval-Practice_Service/V-Eval-Practice_Service.API/Controllers/RoadmapsController.cs))**:
-  - Nâng cấp thuật toán sinh lộ trình & endpoint `GET /api/practice/roadmaps/my-roadmap/dag` với **Mở rộng lân cận ±1** (`← 1 Tiên quyết + [Lỗ hổng đầu vào < 85%] + 1 Kế tiếp →`), DFS reachability guard chặn tuyệt đối mọi chu trình độ dài `2..N`, chia nhánh Chương theo `(SubjectName, GradeLevel)`, mặc định miền `MATH`, cache `IMemoryCache`.
-- **V-Eval-Web_Client ([`RoadmapDagSkillTree.jsx`](./All%20Services/V-Eval-Web_Client/src/components/roadmap/RoadmapDagSkillTree.jsx), [`PlarNodeStudioPanel.jsx`](./All%20Services/V-Eval-Web_Client/src/components/roadmap/PlarNodeStudioPanel.jsx), [`ConnectedRoadmapPage.jsx`](./All%20Services/V-Eval-Web_Client/src/components/roadmap/ConnectedRoadmapPage.jsx))**:
-  - Sơ đồ DAG toàn màn hình tối giản (mặc định `Toán học` & zoom `100%`), render KaTeX inline, hiển thị lý do mở khóa rõ ràng và tái thiết kế màn học 4 bước gọn tinh tế dùng chung 1 giao diện cho cả lộ trình cá nhân & khung chuẩn.
-- **Chuẩn hóa Nhóm A trên tab `1. Conceptual` ([`V_Eval_ERD.drawio`](./docs/SQL/md%20file/V_Eval_ERD.drawio))**:
-  - Đổi `ExamSubmission -> ExamAttempt`, `SubmissionAnswer -> AttemptAnswer`, `ClassPromotion -> PromotionRequest`, `ReadinessAssessment -> StudentReadiness`; bổ sung `ClassEnrollment`, `StageProgress`, `LearningProfile`, `Schedule`, `ReadinessStandard` — tổng **33 thực thể / 57 dây** (`0` thực thể trơ, `0` dây chéo, `0` đè bảng).
-- **Đồng bộ `origin/develop` (`5af39c9`)**: bảo toàn đầy đủ thay đổi `item_discrimination_a` Phase 1–4 trên `SQL.sql` & `db_2_content.sql`.
+## [10/12/2026] - Đồng Bộ Phần Trăm Tab `Phân tích năng lực` Khớp Với `Tổng quan` Trên `V-Eval-Web_Client`
+- **Vấn đề trước đó**: Khi xem chi tiết bài thi chẩn đoán, tab `Tổng quan` hiển thị `0%` / `100%` theo câu đúng và tổng Phần 1 là `75%` (`18/24` câu), còn tab `Phân tích năng lực` hiển thị `5%` / `98%` (giá trị `pL0` bị kẹp `[0.05, 0.98]`) và trung bình cộng đều `74%`.
+- **Cập nhật UI-only trên `V-Eval-Web_Client`** (giữ nguyên logic BKT `pL0` ở Backend):
+  - Thêm `resolveProfileSkillMetrics` & `resolveProfileGroupAveragePct` tại [diagnosticDisplay.js](./All%20Services/V-Eval-Web_Client/src/utils/diagnosticDisplay.js) và áp dụng cho [DiagnosticSkillProfile.jsx](./All%20Services/V-Eval-Web_Client/src/components/diagnostic/DiagnosticSkillProfile.jsx).
+  - Bổ sung unit test trong [diagnosticDisplay.test.js](./All%20Services/V-Eval-Web_Client/tests/diagnosticDisplay.test.js): `node --test` **241/241 pass**, `npx oxlint --quiet` **0 errors**, `vite build` **1.59s**.
