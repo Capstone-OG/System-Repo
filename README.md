@@ -1,201 +1,138 @@
-# V-EVAL: HỆ THỐNG CÁ NHÂN HÓA LỘ TRÌNH HỌC & LUYỆN THI ĐÁNH GIÁ NĂNG LỰC TÍCH HỢP AI (V-ACT 2026)
+# V-Eval — AI-Powered Adaptive Learning & V-ACT Exam Preparation Platform
 
-> **Dự án CapStone 2026** - Nền tảng khảo thí thích ứng và quy hoạch lộ trình học tập cá nhân hóa luyện thi Đánh Giá Năng Lực ĐHQG-HCM, vận hành theo kiến trúc Microservices phân tầng trên nền tảng .NET 9 Clean Architecture, YARP API Gateway, Supabase PostgreSQL (pgvector), gRPC Server-to-Server, JSXGraph Native Engine & Socratic AI Tutor.
-
----
-
-## 📌 GIỚI THIỆU HỆ THỐNG (SYSTEM AT A GLANCE - 148 TỪ)
-
-> V-Eval giải quyết bài toán ôn thi Đánh Giá Năng Lực (V-ACT) ĐHQG-HCM dàn trải và thiếu cá nhân hóa cho học sinh THPT, đồng thời hỗ trợ giáo viên quản lý lớp học phân hóa. Hệ thống áp dụng mô hình tâm trắc học IRT 2PL và Bayesian Knowledge Tracing để định lượng chính xác lỗ hổng kiến thức, tự động quy hoạch lộ trình học tập trên đồ thị DAG và phân cụm vi mô K-Means nhóm 3–5 học sinh có cùng điểm yếu. V-Eval tích hợp gia sư Socratic AI định hướng tư duy từng bước cùng thư viện JSXGraph dựng hình học 2D/3D tương tác. Nền tảng xây dựng theo kiến trúc Microservices phân tầng .NET 9 Clean Architecture, điều phối bởi API Gateway YARP, giao tiếp liên dịch vụ qua gRPC HTTP/2 và cô lập dữ liệu theo từng schema trên Supabase PostgreSQL.
+> **V-Eval** is an adaptive assessment and personalized learning ecosystem engineered for the Vietnam National University Ho Chi Minh City Competency Assessment Exam (**V-ACT 2026**). Designed on a distributed microservices architecture using **.NET 9 Clean Architecture**, **YARP API Gateway**, **gRPC HTTP/2**, **Database-per-Service PostgreSQL (`pgvector`)**, **Python FastAPI GraphRAG**, **React 19**, and **Expo React Native**.
 
 ---
 
-## 🏛️ KIẾN TRÚC TỔNG QUAN HỆ THỐNG (SYSTEM OVERVIEW ARCHITECTURE)
+## Business Domain & Core Workflows
 
-Sơ đồ thể hiện toàn bộ các tầng thành phần (Clients, Gateway, Core Microservices, AI Subsystem, Database & Storage, External Cloud) và các luồng dữ liệu chính giữa chúng:
+V-Eval addresses the structural limitations of traditional V-ACT test preparation—untargeted drilling, lack of skill-level diagnostics, and homogeneous classroom instruction—through **6 integrated business flows**:
+
+1. **Diagnostic Assessment & Psychometric Profiling**:
+   - Students take a calibrated 30-question diagnostic exam covering all V-ACT domains (*Mathematics & Quantitative Logic*, *Language Usage*, *Natural Sciences*, *Social Sciences*).
+   - Responses are evaluated via **Item Response Theory (IRT 2PL)** to estimate latent ability ($\theta$) and map initial skill mastery across the curriculum.
+2. **Personalized DAG Roadmap Planning & Governance**:
+   - Diagnosed skill gaps are projected onto the national high school curriculum **Directed Acyclic Graph (DAG)** (`962` textbook leaf skills with prerequisite edges).
+   - The planner unlocks foundational entry chapters, prioritizes weak skills plus adjacent prerequisite/successor nodes, and routes roadmaps through a **Teacher / Branch Manager approval workflow**.
+3. **4-Phase P-L-A-R Adaptive Practice & Score Prescription**:
+   - Every roadmap node is studied through **P-L-A-R**: *Preview (diagnostic warm-up) → Learn (textbook theory, worked examples, common traps) → Adaptive Practice (ZPD-calibrated items with live BKT updates) → Reflect (metacognitive summary)*.
+   - A **0/1 Knapsack Score Prescription** engine selects high-ROI remediation topics within a student's available study hours and promotes them directly into priority P-L-A-R stages without duplicating roadmap nodes or re-triggering approval.
+4. **Socratic AI Tutoring & Knowledge Graph Grounding**:
+   - Students receive real-time, step-by-step **Socratic guidance** streamed via SSE, grounded in ingested textbook chunks and prerequisite graphs (`GraphRAG`) without spoiling final answers.
+5. **Classroom Differentiation & Analytics**:
+   - Teachers and Branch Managers monitor class-wide competency via **Class Skill Heatmaps**, pre-aggregated **Heatmap Summaries**, **K-Means Micro-Clustering** (grouping 3–5 students with shared weaknesses), and automated **Early Warnings**.
+   - Parents track progress, exam history, alerts, and tuition records via dedicated web and mobile companion views.
+6. **Mistake Notebook & Spaced Repetition (SM-2)**:
+   - Incorrect answers across exams and practice sessions are automatically captured into a personal Mistake Notebook scheduled with the **SuperMemo-2 (SM-2)** spaced repetition algorithm.
+
+---
+
+## System Architecture
 
 ```mermaid
 flowchart TB
-    %% =========================================================================
-    %% TIER 1: CLIENTS & USER ROLES LAYER
-    %% =========================================================================
-    subgraph Tier1 ["1. CLIENTS & USERS LAYER"]
-        direction TB
-        Users["Users: Students, Teachers, Parents, Admins"]
-        WebClient["V-Eval Web Client<br/>(React 19 SPA + JSXGraph & KaTeX)"]
-        MobileClient["Mobile Client (PWA / Flutter)<br/>[Phase 2 / Planned]"]
-        Users -->|"Access via Browser"| WebClient
-        Users -.->|"Planned Access"| MobileClient
+    subgraph Clients ["Client Layer"]
+        WebClient["V-Eval Web Client<br/>React 19 SPA · JSXGraph · KaTeX · MathLive"]
+        MobileClient["V-Eval Mobile<br/>Expo React Native · Student & Parent Companion"]
     end
 
-    %% =========================================================================
-    %% TIER 2: API GATEWAY LAYER
-    %% =========================================================================
-    subgraph Tier2 ["2. API GATEWAY LAYER"]
-        Gateway["V-Eval API Gateway<br/>(Microsoft YARP Reverse Proxy - Port 5000)"]
+    subgraph Edge ["API Gateway & Edge Security"]
+        Gateway["V-Eval API Gateway<br/>Microsoft YARP · JWT Validation · Anti-Header Spoofing"]
     end
 
-    %% =========================================================================
-    %% TIER 3: CORE APPLICATION MICROSERVICES (.NET 9)
-    %% =========================================================================
-    subgraph Tier3 ["3. CORE APPLICATION MICROSERVICES (.NET 9)"]
-        direction TB
-        IdentitySvc["Identity Service (:5155)<br/>(Auth, RBAC 4 Roles & Profiles)"]
-        ContentSvc["Content Service (:5249/5250)<br/>(Skill Tree DAG & Question Bank)"]
-        PracticeSvc["Practice Service (:5261)<br/>(ZPD Adaptive, IRT 2PL, BKT & K-Means)"]
+    subgraph DomainServices ["Core Microservices (.NET 9 Clean Architecture)"]
+        IdentitySvc["Identity Service<br/>Auth · RBAC · Branches · Classes · Billing"]
+        ContentSvc["Content Service<br/>Curriculum DAG · Exam Bank · Questions · Materials"]
+        PracticeSvc["Practice Service<br/>IRT 2PL · BKT · Roadmap · P-L-A-R · Knapsack · Heatmaps"]
     end
 
-    %% =========================================================================
-    %% TIER 4: AI SUBSYSTEM (DUAL ENGINES)
-    %% =========================================================================
-    subgraph Tier4 ["4. AI SUBSYSTEM (DUAL SPECIALIZED ENGINES)"]
-        direction TB
-        AiCoreNet["AI Engine Core (:5104)<br/>(.NET 9 Minimal APIs / Vision OCR & Math LaTeX)"]
-        AiRagPy["AI RAG Service (:8000)<br/>(Python FastAPI / GraphRAG & Socratic Tutor)"]
+    subgraph AiSubsystem ["Dual AI Subsystem"]
+        AiCore["AI Engine Core (.NET 9)<br/>Multimodal Vision OCR · Hybrid PDFium/SkiaSharp"]
+        AiRag["AI RAG Service (Python FastAPI)<br/>GraphRAG · pgvector · Socratic Tutor (SSE)"]
     end
 
-    %% =========================================================================
-    %% TIER 5: DATA PERSISTENCE & STORAGE (SUPABASE)
-    %% =========================================================================
-    subgraph Tier5 ["5. DATA PERSISTENCE & STORAGE (SUPABASE)"]
-        direction TB
-        PostgresDB[("Supabase PostgreSQL 15+<br/>(Schemas: identity, content, practice, ai + pgvector)")]
-        CloudStorage[("Supabase Object Storage<br/>(Buckets: exam-media, textbooks, diagrams)")]
+    subgraph DataLayer ["Persistence & External Providers"]
+        DbIdentity[("DB1: Identity<br/>PostgreSQL")]
+        DbContent[("DB2: Content<br/>PostgreSQL + Object Storage")]
+        DbPractice[("DB3: Practice<br/>PostgreSQL")]
+        DbAi[("DB4: AI Knowledge<br/>PostgreSQL + pgvector")]
+        CloudAI["Google Gemini API / OpenAI Fallback<br/>Google OAuth 2.0 · Brevo SMTP · PayOS"]
     end
 
-    %% =========================================================================
-    %% TIER 6: EXTERNAL CLOUD SERVICES
-    %% =========================================================================
-    subgraph Tier6 ["6. EXTERNAL CLOUD SERVICES"]
-        direction TB
-        GeminiAPI["Google Gemini API<br/>(Gemini 2.5/1.5 Flash Vision & Embeddings)"]
-        OpenAiAPI["OpenAI API<br/>(GPT-4o-mini Fallback)"]
-        GoogleOAuth["Google OAuth 2.0<br/>(Social Authentication)"]
-    end
+    WebClient -->|"REST / SSE"| Gateway
+    MobileClient -->|"REST"| Gateway
 
-    %% Client to Gateway
-    WebClient -->|"HTTPS / REST / SSE"| Gateway
-    MobileClient -.->|"HTTPS / REST (Planned)"| Gateway
+    Gateway --> IdentitySvc
+    Gateway --> ContentSvc
+    Gateway --> PracticeSvc
+    Gateway --> AiCore
+    Gateway --> AiRag
 
-    %% Gateway Routing to Services
-    Gateway -->|"REST / JSON"| IdentitySvc
-    Gateway -->|"REST / JSON"| ContentSvc
-    Gateway -->|"REST / JSON"| PracticeSvc
-    Gateway -->|"REST / Multi-part"| AiCoreNet
-    Gateway -->|"REST / SSE Stream"| AiRagPy
+    PracticeSvc ==>|"gRPC HTTP/2"| ContentSvc
+    PracticeSvc ==>|"gRPC HTTP/2"| IdentitySvc
+    PracticeSvc -->|"HTTP / SSE"| AiRag
 
-    %% Inter-Service Communication (Server-to-Server)
-    PracticeSvc ==>|"gRPC HTTP/2 (:5250)<br/>(SkillTree, Quiz, AnswerKeys)"| ContentSvc
-    PracticeSvc ==>|"gRPC HTTP/2 (:5155)<br/>(StudentProfile, ParentStudents)"| IdentitySvc
-    PracticeSvc -->|"HTTP / SSE Stream (:8000)<br/>(Socratic Guidance Proxy)"| AiRagPy
+    IdentitySvc --> DbIdentity
+    ContentSvc --> DbContent
+    PracticeSvc --> DbPractice
+    AiCore --> DbAi
+    AiRag --> DbAi
 
-    %% AI Subsystem to External Cloud
-    AiCoreNet -->|"Vision OCR / Math LaTeX"| GeminiAPI
-    AiCoreNet -.->|"Fallback"| OpenAiAPI
-    AiRagPy -->|"GraphRAG / Socratic LLM"| GeminiAPI
-    AiRagPy -.->|"Fallback"| OpenAiAPI
-    IdentitySvc -->|"Verify OAuth Token"| GoogleOAuth
-
-    %% Database Schemas Connection (EF Core & Vector Search)
-    IdentitySvc -->|"EF Core (v_eval_identity)"| PostgresDB
-    ContentSvc -->|"EF Core (v_eval_content)"| PostgresDB
-    PracticeSvc -->|"EF Core (v_eval_practice)"| PostgresDB
-    AiCoreNet -->|"EF Core / Npgsql (v_eval_ai)"| PostgresDB
-    AiRagPy -->|"HNSW Vector Search & KG (v_eval_ai)"| PostgresDB
-
-    %% Object Storage Connection
-    ContentSvc -->|"Store Question Images"| CloudStorage
-    AiCoreNet -->|"Fetch Exam PDFs & Upload Assets"| CloudStorage
+    AiCore --> CloudAI
+    AiRag --> CloudAI
+    IdentitySvc --> CloudAI
 ```
+
+### Architectural Principles
+
+- **Database-per-Service Isolation**: Four independent PostgreSQL databases (`Identity`, `Content`, `Practice`, `AI`) eliminate cross-schema coupling; cross-service references use immutable UUIDs resolved over gRPC.
+- **Clean Architecture & CQRS**: All .NET 9 microservices separate `Domain`, `Application`, `Infrastructure`, and `API` layers with `MediatR` command/query pipelines, `FluentValidation`, and Result patterns.
+- **Synchronous Binary Contracts (gRPC)**: High-frequency internal reads (skill trees, prerequisite edges, answer keys, student/class rosters) run over HTTP/2 Protocol Buffers (`grpc/content.proto`, `grpc/identity.proto`).
+- **Dual-Runtime AI Separation**: CPU/native-library heavy PDF parsing & image cropping stay in `.NET 9` (`PDFium` + `SkiaSharp`), while vector retrieval, Knowledge Graph traversal, and LLM streaming run in `Python FastAPI`.
 
 ---
 
-## 📁 CẤU TRÚC QUẢN TRỊ MÃ NGUỒN (SYSTEM REPOSITORY LAYOUT)
+## Technical Stack & Algorithms
 
-Dự án được tổ chức theo mô hình **System Repository (Monorepo Orchestration)** quản lý tập trung toàn bộ các dịch vụ và tài liệu:
+| Layer | Technologies & Algorithms |
+| --- | --- |
+| **Backend Services** | ASP.NET Core .NET 9, EF Core 9 (`Npgsql`), MediatR, FluentValidation, gRPC HTTP/2 |
+| **Edge & Routing** | Microsoft YARP Reverse Proxy, JWT Bearer Auth, `X-Correlation-ID` distributed tracing |
+| **Psychometrics & Optimization** | IRT 2PL (MAP/Newton-Raphson $\theta$ estimation), Bayesian Knowledge Tracing (BKT), 0/1 Knapsack, SuperMemo-2 (SM-2), K-Means Micro-Clustering |
+| **AI & Knowledge Retrieval** | Google Gemini API (multi-key rotation), OpenAI fallback, FastAPI, `pgvector` (3072-dim HNSW), GraphRAG, `UglyToad.PdfPig`, `PDFtoImage` (PDFium), `SkiaSharp` |
+| **Web Client** | React 19, Vite 8, Tailwind CSS v4, MUI v9, Framer Motion, Recharts, JSXGraph (2D/3D geometry), KaTeX, MathLive |
+| **Mobile Client** | React Native, Expo SDK 58, Expo Router, `expo-secure-store` |
+| **Data & DevOps** | Supabase PostgreSQL 15+, Supabase Object Storage, Docker Compose, Cloudflare Tunnel |
+
+---
+
+## Repository Structure
 
 ```text
 CapStone/
-├── All Services/                           # Mã nguồn các dịch vụ độc lập
-│   ├── V-Eval-Gateway/                     # API Gateway (Microsoft YARP Reverse Proxy)
-│   ├── V-Eval-Identity_Service/            # Dịch vụ Định danh & RBAC 4 Roles
-│   ├── V-Eval-Content_Service/             # Cây tri thức DAG & Ngân hàng đề (REST + gRPC :5250)
-│   ├── V-Eval-Practice_Service/            # Động cơ thích ứng ZPD & IRT/BKT
-│   ├── V-Eval-Ai_Engine/                   # AI OCR Vision (.NET) & Python FastAPI RAG
-│   └── V-Eval-Web_Client/                  # Giao diện Web SPA (React 19, TailwindCSS v4)
-├── Scripts/                                # Bộ script tự động hóa Windows Batch
-│   ├── run_docker/                         # Script chạy toàn bộ hệ thống bằng Docker
-│   ├── run_local/                          # Script chạy từng service môi trường Local
-│   └── setup/                              # Script cấu hình môi trường ban đầu
-├── docs/                                   # Hệ thống tài liệu kiến trúc & CSDL chính thức
-│   ├── diagrams/                           # Trọn bộ sơ đồ kiến trúc & Activity Diagrams chuẩn 6 Core Flows
-│   └── SQL/                                # Thiết kế CSDL & file DDL SQL (Supabase PostgreSQL 15+)
-├── docs_noi_bo/                            # Kho lưu trữ tài liệu đặc tả nghiệp vụ & kế hoạch nội bộ
-├── grpc/                                   # Hợp đồng giao tiếp Protocol Buffers liên dịch vụ
-│   ├── content.proto                       # Hợp đồng gRPC Content Service (:5250)
-│   └── ai.proto                            # Hợp đồng gRPC AI Streaming Service
-├── docker-compose.yml                      # Điều phối container toàn bộ hệ sinh thái
-└── UPDATE.md                               # Nhật ký tiến độ hệ thống (System Update Log)
+├── All Services/
+│   ├── V-Eval-Gateway/           # YARP Reverse Proxy & Edge Security
+│   ├── V-Eval-Identity_Service/  # Auth, RBAC, Organization & Billing
+│   ├── V-Eval-Content_Service/   # Curriculum DAG, Exams & Question Bank
+│   ├── V-Eval-Practice_Service/  # Adaptive Learning, Psychometrics & Analytics
+│   ├── V-Eval-Ai_Engine/         # .NET 9 Vision OCR & Python FastAPI GraphRAG
+│   ├── V-Eval-Web_Client/        # Multi-Role React 19 Web SPA
+│   └── V-Eval-Mobile/            # Expo React Native Companion App
+├── Configs/                      # Environment configuration templates
+├── Scripts/                      # Automation scripts (Docker, local dev, setup)
+├── docs/SQL/                     # Canonical SQL DDL (db_1..4.sql, SQL.sql) & ERD (.drawio)
+├── grpc/                         # Shared Protocol Buffer (.proto) definitions
+└── docker-compose.yml            # Container orchestration
 ```
 
 ---
 
-## 🛠️ CÔNG NGHỆ CHỦ ĐẠO (CORE TECHNOLOGY STACK)
+## Service Index
 
-- **Backend Framework**: ASP.NET Core .NET 9 Clean Architecture, CQRS (MediatR), FluentValidation, Result Pattern.
-- **API Gateway & Routing**: Microsoft YARP (Yet Another Reverse Proxy v2.3.0), Anti-Header Spoofing, Rate Limiting.
-- **Inter-Service Communication**: gRPC HTTP/2 nhị phân (Server-to-Server) qua cổng `:5250`.
-- **Frontend Client**: React 19 Responsive SPA (tối ưu hóa hiển thị desktop & mobile; Mobile App PWA/Flutter nằm trong lộ trình pha 2), Vite 8, TailwindCSS v4, Framer Motion.
-- **Interactive Math Engines**: JSXGraph Native Vector Engine (render đồ thị 2D & hình học không gian 3D), KaTeX Live Math.
-- **AI & RAG Subsystem**: Google Gemini API (`gemini-3.6-flash`, `gemini-embedding-001`) & OpenAI API (`gpt-4o-mini` Fallback), Python FastAPI, Supabase pgvector (3072-dim Embeddings).
-- **Database & Storage**: Supabase PostgreSQL 15+ (Schema-based Multi-tenancy: `v_eval_identity`, `v_eval_content`, `v_eval_practice`, `v_eval_ai`), Supabase Object Storage (S3-compatible).
-
----
-
-## 🚀 KHỞI CHẠY HỆ THỐNG (QUICK START)
-
-### 1. Khởi chạy toàn bộ hệ sinh thái qua Docker:
-Chạy script thực thi trong thư mục `Scripts/run_docker/`:
-```bash
-./Scripts/run_docker/run_docker.sh
-```
-Trên Windows (CMD / PowerShell):
-```cmd
-Scripts\run_docker\run_docker.bat
-```
-
-### 2. Khởi chạy môi trường phát triển Local (7 Cửa sổ Terminal độc lập):
-```bash
-./Scripts/run_local/run_local.sh
-```
-Trên Windows (CMD / PowerShell):
-```cmd
-Scripts\run_local\run_local.bat
-```
-
-### 3. Điểm truy cập hệ thống (Access Endpoints):
-- **Web Client (Giao diện người dùng)**: `http://localhost:5173` | `https://pickic.io.vn` | `https://app.pickic.io.vn`
-- **API Gateway (Single Entry Point)**: `http://localhost:5212` | `https://api.pickic.io.vn`
-- **Gateway Health Check**: `http://localhost:5212/healthz`
-- **Identity Service**: `http://localhost:5155` | gRPC: `5156`
-- **Content Service**: `http://localhost:5249` | gRPC: `5250`
-- **Practice Service**: `http://localhost:5002` (Docker) / `http://localhost:5261` (Local)
-- **AI Engine API**: `http://localhost:5104`
-
----
-
-## 📑 MỤC LỤC TÀI LIỆU TRỌNG YẾU (KEY SPECIFICATIONS)
-
-- 📘 **Bản Đặc Tả Kiến Trúc Tổng Thể (Report 4 SDD)**: [`docs_noi_bo/V-Eval_Architecture_Plan.md`](./docs_noi_bo/V-Eval_Architecture_Plan.md)
-- 📊 **Trọn Bộ Sơ Đồ Mermaid Kiến Trúc & Hoạt Động (Activity Diagrams)**:
-  - [Sơ đồ Kiến trúc tổng quan hệ thống](./docs/diagrams/architecture.mmd)
-  - [Sơ đồ Thực thể Logic (Logical ERD 47 thực thể)](./docs/diagrams/erd.mmd)
-  - [Core Flow 1: Khảo thí chẩn đoán & Phân tầng](./docs/diagrams/core1_activity.mmd)
-  - [Core Flow 2: Quy hoạch lộ trình DAG & Gom cụm vi mô](./docs/diagrams/core2_activity.mmd)
-  - [Core Flow 3: Luyện tập thích ứng P-L-A-R & Thi thử](./docs/diagrams/core3_activity.mmd)
-  - [Core Flow 4: Socratic AI Tutor & Giám sát tri thức](./docs/diagrams/core4_activity.mmd)
-  - [Core Flow 5: Dashboard phân tích & Ma trận Heatmap](./docs/diagrams/core5_activity.mmd)
-  - [Core Flow 6: Sổ tay lỗi sai & Ôn tập ngắt quãng SM-2](./docs/diagrams/core6_activity.mmd)
-- 🗄️ **Thiết Kế CSDL & SQL DDL**: [`docs/SQL/SQL.sql`](./docs/SQL/SQL.sql)
-- 📁 **Kho Tài Liệu Đặc Tả Nội Bộ**: [`docs_noi_bo/`](./docs_noi_bo/)
-- 🟢 **Nhật Ký Tiến Độ Hệ Thống**: [`UPDATE.md`](./UPDATE.md)
+- [V-Eval-Gateway](./All%20Services/V-Eval-Gateway/README.md) — Edge routing, JWT validation, anti-header spoofing, SSE passthrough.
+- [V-Eval-Identity_Service](./All%20Services/V-Eval-Identity_Service/README.md) — Authentication, 5-role RBAC, branches/classes, parent–student linking, PayOS billing.
+- [V-Eval-Content_Service](./All%20Services/V-Eval-Content_Service/README.md) — National textbook DAG (`962` skills), exam/question bank, IRT metadata, media storage.
+- [V-Eval-Practice_Service](./All%20Services/V-Eval-Practice_Service/README.md) — Exam engine, IRT 2PL, BKT, DAG roadmap, P-L-A-R, 0/1 Knapsack, SM-2, class heatmaps.
+- [V-Eval-Ai_Engine](./All%20Services/V-Eval-Ai_Engine/README.md) — Verbatim PDF OCR, hybrid PDFium/SkiaSharp extraction, GraphRAG Socratic AI Tutor.
+- [V-Eval-Web_Client](./All%20Services/V-Eval-Web_Client/README.md) — Full student, teacher, branch manager, parent, and admin SPA.
+- [V-Eval-Mobile](./All%20Services/V-Eval-Mobile/README.md) — Student and parent companion app for daily tracking and alerts.
