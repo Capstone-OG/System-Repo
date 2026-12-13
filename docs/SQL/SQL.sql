@@ -1,14 +1,14 @@
 -- =====================================================================
 -- V-EVAL ADAPTIVE LEARNING PLATFORM — UNIFIED MASTER DATABASE SCHEMA V5.1
 -- Sinh từ ERD v3 (VEval_ERD_3Pages_v3.drawio). Ngày ban hành: 29/10/2026
--- Cập nhật: Đồng bộ toàn bộ 58 bảng thực tế trên Supabase (6 Schemas + pgvector + AI GraphRAG + Outcome Tracking) (30/11/2026)
+-- Cập nhật: Đồng bộ toàn bộ 61 bảng thực tế trên Supabase (6 Schemas + pgvector + AI GraphRAG + Outcome Tracking)
 -- DBMS: PostgreSQL 15+ (Hỗ trợ pgcrypto, pgvector & timestamptz)
 -- Quy ước: Tên bảng PascalCase/snake_case trong ngoặc kép, tên cột snake_case trong ngoặc kép
 -- Kiến trúc: Microservices Database-per-Service
 --   - Khóa ngoại VẬT LÝ (Physical FK): CHỈ tạo khi bảng cha và con CÙNG schema.
 --   - Khóa ngoại LOGIC (Logical FK*): Tham chiếu liên schema được quản lý qua tầng ứng dụng / Event Bus.
--- Tổng số: 58 bảng (100% khớp 1:1 với Supabase Production), 6 Bounded Context Schemas
---   (identity 13, content 8, enrollment 6, practice 22, outcome 2, ai 7).
+-- Tổng số: 61 bảng (100% khớp 1:1 với Supabase Production), 6 Bounded Context Schemas
+--   (identity 13, content 9, enrollment 6, practice 24, outcome 2, ai 7).
 -- =====================================================================
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;  -- gen_random_uuid() cho PostgreSQL < 13
@@ -167,7 +167,7 @@ CREATE TABLE IF NOT EXISTS v_eval_identity."RefreshTokens" (
 COMMENT ON TABLE v_eval_identity."RefreshTokens" IS 'Refresh token phục vụ cấp mới JWT và thu hồi phiên đăng nhập.';
 
 -- =====================================================================
--- PHÂN HỆ 2: SCHEMA v_eval_content (8 bảng)
+-- PHÂN HỆ 2: SCHEMA v_eval_content (9 bảng)
 -- Khung năng lực, kỹ năng tiên quyết, học liệu, ngân hàng câu hỏi và đề thi
 -- =====================================================================
 
@@ -298,9 +298,9 @@ CREATE TABLE IF NOT EXISTS v_eval_content."MockExams" (
     "duration_minutes" integer NOT NULL DEFAULT 150,
     "total_questions" integer NOT NULL DEFAULT 120,
     "is_published" boolean NOT NULL DEFAULT false,
-    "exam_category" varchar(30) NOT NULL DEFAULT 'FULL_MOCK',
+    "exam_category" text NOT NULL DEFAULT 'FULL_MOCK',
     "subject_code" text,
-    "difficulty_level" smallint,
+    "difficulty_level" integer,
     "created_at" timestamptz NOT NULL DEFAULT now(),
     CHECK (exam_category IN ('DIAGNOSTIC','FULL_MOCK','MINI_TEST'))
 );
@@ -441,7 +441,7 @@ CREATE TABLE IF NOT EXISTS v_eval_enrollment."PaymentTransactions" (
 COMMENT ON TABLE v_eval_enrollment."PaymentTransactions" IS 'Nhật ký giao dịch và Webhook IPN từ PayOS phục vụ kiểm toán tài chính.';
 
 -- =====================================================================
--- PHÂN HỆ 4: SCHEMA v_eval_practice (22 bảng)
+-- PHÂN HỆ 4: SCHEMA v_eval_practice (24 bảng)
 -- Lớp học, khung lịch tuần, buổi học, điểm danh, lộ trình thích ứng PLAR, bài làm, theo dõi năng lực và cảnh báo
 -- =====================================================================
 
@@ -458,7 +458,7 @@ CREATE TABLE IF NOT EXISTS v_eval_practice."Classes" (
     "name" text NOT NULL,
     "academic_year" varchar(20) DEFAULT '2026-2027',
     "status" varchar(30) NOT NULL DEFAULT 'ACTIVE',
-    "class_type" smallint NOT NULL DEFAULT 0,
+    "class_type" integer NOT NULL DEFAULT 0,
     "cluster_index" integer,
     "max_capacity" integer NOT NULL DEFAULT 20,
     "start_date" date,
@@ -571,6 +571,10 @@ CREATE TABLE IF NOT EXISTS v_eval_practice."ClassEnrollments" (
     CONSTRAINT "fk_classenrollments_diagnostic_submission_id" FOREIGN KEY ("diagnostic_submission_id") REFERENCES v_eval_practice."ExamSubmissions"("submission_id") ON DELETE SET NULL
 );
 COMMENT ON TABLE v_eval_practice."ClassEnrollments" IS 'Ghi danh học sinh vào lớp, gắn với đăng ký khóa học và bài khảo sát đầu vào.';
+
+ALTER TABLE v_eval_practice."SessionAttendances"
+    ADD CONSTRAINT "SessionAttendances_enrollment_id_fkey"
+    FOREIGN KEY ("enrollment_id") REFERENCES v_eval_practice."ClassEnrollments"("enrollment_id") ON DELETE SET NULL;
 
 -- 31. Nhóm học tập vi mô 3–5 học sinh cùng lỗ hổng kiến thức trong một lớp.
 CREATE TABLE IF NOT EXISTS v_eval_practice."ClassGroups" (
@@ -1188,31 +1192,6 @@ CREATE INDEX IF NOT EXISTS "idx_knowledgevectorchunks_source_id" ON v_eval_ai."K
 CREATE INDEX IF NOT EXISTS "idx_pattern_exemplars_archetype" ON v_eval_ai."pattern_exemplars"("archetype_pattern_id");
 CREATE INDEX IF NOT EXISTS "idx_pattern_traps_archetype" ON v_eval_ai."pattern_traps"("archetype_pattern_id");
 CREATE INDEX IF NOT EXISTS "idx_ai_tutor_logs_student_question" ON v_eval_ai."ai_tutor_interaction_logs"("student_id", "question_id");
-
--- 59. Đề xuất chuyển lên nhóm/lớp Nâng cao tự động khi bài test định kỳ đạt làm chủ > 80% (Core Flow 2 -> Flow 3).
-CREATE TABLE IF NOT EXISTS v_eval_practice."ClassPromotionRecommendations" (
-    "recommendation_id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    "student_id" uuid NOT NULL,
-    "current_class_id" uuid NOT NULL,
-    "target_class_id" uuid,
-    "domain_code" varchar(50),
-    "source_submission_id" uuid,
-    "mastery_score" double precision NOT NULL,
-    "threshold_score" double precision NOT NULL DEFAULT 0.80,
-    "reason" text NOT NULL,
-    "status" varchar(30) NOT NULL DEFAULT 'PENDING',
-    "reviewed_by" uuid,
-    "reviewed_at" timestamptz,
-    "review_notes" text,
-    "created_at" timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT "fk_classpromotionrecommendations_current_class_id" FOREIGN KEY ("current_class_id") REFERENCES v_eval_practice."Classes"("class_id") ON DELETE CASCADE,
-    CONSTRAINT "fk_classpromotionrecommendations_target_class_id" FOREIGN KEY ("target_class_id") REFERENCES v_eval_practice."Classes"("class_id") ON DELETE SET NULL,
-    CHECK (status IN ('PENDING','APPROVED','DISMISSED'))
-);
-COMMENT ON TABLE v_eval_practice."ClassPromotionRecommendations" IS 'Đề xuất nâng lên nhóm/lớp Nâng cao sau các bài test định kỳ đạt mức làm chủ > 80%.';
-
-CREATE INDEX IF NOT EXISTS "idx_classpromotionrecommendations_student_status" ON v_eval_practice."ClassPromotionRecommendations"("student_id", "status");
-CREATE INDEX IF NOT EXISTS "idx_classpromotionrecommendations_class_status" ON v_eval_practice."ClassPromotionRecommendations"("current_class_id", "status");
 
 -- Seed khóa học đợt trước đã quá hạn ghép ngang (tiến độ 80% > trần 30%) phục vụ kiểm chứng chốt chặn tuyển sinh trên UI.
 INSERT INTO v_eval_enrollment."Courses"
