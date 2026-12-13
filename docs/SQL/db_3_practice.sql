@@ -135,7 +135,7 @@ CREATE TABLE IF NOT EXISTS v_eval_enrollment."PaymentTransactions" (
 COMMENT ON TABLE v_eval_enrollment."PaymentTransactions" IS 'Nhật ký giao dịch và Webhook IPN từ PayOS phục vụ kiểm toán tài chính.';
 
 -- =====================================================================
--- PHÂN HỆ 4: SCHEMA v_eval_practice (22 bảng)
+-- PHÂN HỆ 4: SCHEMA v_eval_practice (24 bảng)
 -- Lớp học, khung lịch tuần, buổi học, điểm danh, lộ trình thích ứng PLAR, bài làm, theo dõi năng lực và cảnh báo
 -- =====================================================================
 
@@ -152,7 +152,7 @@ CREATE TABLE IF NOT EXISTS v_eval_practice."Classes" (
     "name" text NOT NULL,
     "academic_year" varchar(20) DEFAULT '2026-2027',
     "status" varchar(30) NOT NULL DEFAULT 'ACTIVE',
-    "class_type" smallint NOT NULL DEFAULT 0,
+    "class_type" integer NOT NULL DEFAULT 0,
     "cluster_index" integer,
     "max_capacity" integer NOT NULL DEFAULT 20,
     "start_date" date,
@@ -265,6 +265,10 @@ CREATE TABLE IF NOT EXISTS v_eval_practice."ClassEnrollments" (
     CONSTRAINT "fk_classenrollments_diagnostic_submission_id" FOREIGN KEY ("diagnostic_submission_id") REFERENCES v_eval_practice."ExamSubmissions"("submission_id") ON DELETE SET NULL
 );
 COMMENT ON TABLE v_eval_practice."ClassEnrollments" IS 'Ghi danh học sinh vào lớp, gắn với đăng ký khóa học và bài khảo sát đầu vào.';
+
+ALTER TABLE v_eval_practice."SessionAttendances"
+    ADD CONSTRAINT "SessionAttendances_enrollment_id_fkey"
+    FOREIGN KEY ("enrollment_id") REFERENCES v_eval_practice."ClassEnrollments"("enrollment_id") ON DELETE SET NULL;
 
 -- 31. Nhóm học tập vi mô 3–5 học sinh cùng lỗ hổng kiến thức trong một lớp.
 CREATE TABLE IF NOT EXISTS v_eval_practice."ClassGroups" (
@@ -655,29 +659,6 @@ CREATE TABLE IF NOT EXISTS v_eval_outcome."CohortOutcomeSummaries" (
 );
 COMMENT ON TABLE v_eval_outcome."CohortOutcomeSummaries" IS 'Bảng tổng hợp hiệu quả đào tạo theo cơ sở, khóa học và năm (kèm chỉ số sai số dự báo SEM & k-anonymity).';
 
--- 59. Đề xuất chuyển lên nhóm/lớp Nâng cao tự động khi bài test định kỳ đạt làm chủ > 80% (Core Flow 2 -> Flow 3).
-CREATE TABLE IF NOT EXISTS v_eval_practice."ClassPromotionRecommendations" (
-    "recommendation_id" uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    "student_id" uuid NOT NULL,
-    "current_class_id" uuid NOT NULL,
-    "target_class_id" uuid,
-    "domain_code" varchar(50),
-    "source_submission_id" uuid,
-    "mastery_score" double precision NOT NULL,
-    "threshold_score" double precision NOT NULL DEFAULT 0.80,
-    "reason" text NOT NULL,
-    "status" varchar(30) NOT NULL DEFAULT 'PENDING',
-    "reviewed_by" uuid,
-    "reviewed_at" timestamptz,
-    "review_notes" text,
-    "created_at" timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT "fk_classpromotionrecommendations_current_class_id" FOREIGN KEY ("current_class_id") REFERENCES v_eval_practice."Classes"("class_id") ON DELETE CASCADE,
-    CONSTRAINT "fk_classpromotionrecommendations_target_class_id" FOREIGN KEY ("target_class_id") REFERENCES v_eval_practice."Classes"("class_id") ON DELETE SET NULL,
-    CHECK (status IN ('PENDING','APPROVED','DISMISSED'))
-);
-COMMENT ON TABLE v_eval_practice."ClassPromotionRecommendations" IS 'Đề xuất nâng lên nhóm/lớp Nâng cao sau các bài test định kỳ đạt mức làm chủ > 80%.';
-
-
 -- Seed khóa học đợt trước đã quá hạn ghép ngang (tiến độ 80% > trần 30%) phục vụ kiểm chứng chốt chặn tuyển sinh trên UI.
 INSERT INTO v_eval_enrollment."Courses"
     ("campus_id", "code", "name", "plan_type", "duration_weeks", "tuition_fee", "total_sessions", "price_per_session", "max_enrollment_progress_pct", "exempt_mastery_threshold", "progress_override_pct", "max_class_size", "is_active")
@@ -751,5 +732,3 @@ CREATE INDEX IF NOT EXISTS "idx_notifications_recipient_read" ON v_eval_practice
 CREATE INDEX IF NOT EXISTS "idx_scoreprescriptions_student_status" ON v_eval_practice."ScorePrescriptions"("student_id", "status");
 CREATE INDEX IF NOT EXISTS "idx_scoreprescriptions_roadmap_node_id" ON v_eval_practice."ScorePrescriptions"("roadmap_node_id");
 CREATE INDEX IF NOT EXISTS "idx_roadmapnodes_source_type" ON v_eval_practice."RoadmapNodes"("roadmap_id", "source_type");
-CREATE INDEX IF NOT EXISTS "idx_classpromotionrecommendations_student_status" ON v_eval_practice."ClassPromotionRecommendations"("student_id", "status");
-CREATE INDEX IF NOT EXISTS "idx_classpromotionrecommendations_class_status" ON v_eval_practice."ClassPromotionRecommendations"("current_class_id", "status");
