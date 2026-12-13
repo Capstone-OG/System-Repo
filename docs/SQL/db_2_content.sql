@@ -9,7 +9,7 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE SCHEMA IF NOT EXISTS v_eval_content;
 
 -- =====================================================================
--- PHÂN HỆ 2: SCHEMA v_eval_content (8 bảng)
+-- PHÂN HỆ 2: SCHEMA v_eval_content (9 bảng)
 -- Khung năng lực, kỹ năng tiên quyết, học liệu, ngân hàng câu hỏi và đề thi
 -- =====================================================================
 
@@ -140,9 +140,9 @@ CREATE TABLE IF NOT EXISTS v_eval_content."MockExams" (
     "duration_minutes" integer NOT NULL DEFAULT 150,
     "total_questions" integer NOT NULL DEFAULT 120,
     "is_published" boolean NOT NULL DEFAULT false,
-    "exam_category" varchar(30) NOT NULL DEFAULT 'FULL_MOCK',
+    "exam_category" text NOT NULL DEFAULT 'FULL_MOCK',
     "subject_code" text,
-    "difficulty_level" smallint,
+    "difficulty_level" integer,
     "created_at" timestamptz NOT NULL DEFAULT now(),
     CHECK (exam_category IN ('DIAGNOSTIC','FULL_MOCK','MINI_TEST'))
 );
