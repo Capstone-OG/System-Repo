@@ -686,51 +686,6 @@ group.MapPost("/upload-pdf", async (
 
 </details>
 
-- [ ] **Chưa duyệt (Dự kiến xóa theo `plan_cleanup_dead_code.md`)**
-<details>
-<summary>TutorSession.cs</summary>
-
-**Đường dẫn mã nguồn**: `All Services/V-Eval-Ai_Engine/V-Eval-Ai_Engine.Domain/Entities/TutorSession.cs`
-
-#### 1. Bài toán Nghiệp vụ
-- **Mục tiêu**: Quản lý trạng thái và tính bất biến của một phiên tương tác giữa học sinh và AI Tutor; đảm bảo các tin nhắn trao đổi được lưu trữ đúng thứ tự thời gian và đúng vai trò (`Student` hoặc `Assistant`).
-- **Quy tắc nghiệp vụ**: Không cho phép tạo phiên gia sư thiếu `StudentId` hoặc `QuestionId`; hỗ trợ đóng phiên (`CloseSession()`) khi học sinh đã nắm vững bài.
-
-#### 2. Hàm chính & Đoạn code đáp ứng nghiệp vụ
-| Hàm chính | Công dụng cốt lõi |
-| :--- | :--- |
-| `TutorSession(string studentId, string questionId)` | Constructor kiểm tra tính bất biến (cấm rỗng `studentId`/`questionId`), khởi tạo `SessionId`, `CreatedAt` và đặt `IsActive = true`. |
-| `AddMessage(string role, string content)` | Thêm một lượt hội thoại (`DialogueMessage`) kèm mốc thời gian UTC vào danh sách nội bộ `_messages` được đóng gói an toàn qua `IReadOnlyCollection`. |
-| `EndSession()` | Kết thúc phiên gia sư Socratic bằng cách chuyển trạng thái `IsActive = false`. |
-
-```csharp
-public class TutorSession
-{
-    public string SessionId { get; private set; }
-    public string StudentId { get; private set; }
-    public string QuestionId { get; private set; }
-    public bool IsActive { get; private set; }
-
-    private readonly List<DialogueMessage> _messages = new();
-    public IReadOnlyCollection<DialogueMessage> Messages => _messages.AsReadOnly();
-
-    public void AddMessage(string role, string content)
-    {
-        if (!IsActive) throw new InvalidOperationException("Không thể gửi tin nhắn vào phiên gia sư đã kết thúc.");
-        _messages.Add(new DialogueMessage { Role = role, Content = content, Timestamp = DateTime.UtcNow });
-    }
-}
-```
-
-#### 3. Cơ chế đảm bảo & Xử lý ngoại lệ
-- Sử dụng `IReadOnlyCollection<DialogueMessage>` ngăn chặn việc can thiệp sửa đổi trực tiếp vào danh sách tin nhắn từ bên ngoài Domain Entity.
-- Kiểm thử tự động đầy đủ tại `V-Eval-Ai_Engine.Tests/Domain/TutorSessionTests.cs`.
-
-#### 4. Kết luận nghiệm thu
-- **Trạng thái**: Đạt chuẩn (Pass) - Đáp ứng nguyên tắc thiết kế Domain-Driven Design (DDD).
-
-</details>
-
 ## 2. PHÂN HỆ V-EVAL CONTENT SERVICE (CURRICULUM & ADAPTIVE QUIZ)
 
 - [x] **Đã duyệt**
@@ -944,12 +899,12 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 
 - [x] **Đã duyệt**
 <details>
-<summary>CurriculumController.cs, GetCurriculumTreeQuery.cs & ImportCurriculumCommandHandler.cs</summary>
+<summary>CurriculumController.cs, GetCurriculumTreeQuery.cs & ImportCurriculumCommand.cs</summary>
 
 **Đường dẫn mã nguồn**:
 - `All Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Controllers/CurriculumController.cs`
 - `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Curriculum/Queries/GetCurriculumTree/GetCurriculumTreeQuery.cs`
-- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Curriculum/Commands/ImportCurriculum/ImportCurriculumCommandHandler.cs`
+- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Curriculum/Commands/ImportCurriculum/ImportCurriculumCommand.cs`
 
 #### 1. Điểm sáng kỹ thuật: Tối ưu Supabase Egress (> 95% băng thông) & Chống Cartesian Explosion
 - **Tách 3 truy vấn độc lập + `QuerySplittingBehavior.SplitQuery` (`GetCurriculumTreeQuery.cs`, dòng 31–55)**:
@@ -1002,18 +957,17 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 
 - [ ] **Chưa duyệt**
 <details>
-<summary>DiagnosticController.cs, DiagnosticExamSeeder.cs & Bộ CQRS Questions</summary>
+<summary>DiagnosticController.cs & Bộ CQRS Questions</summary>
 
 **Đường dẫn mã nguồn**:
 - `All Services/V-Eval-Content_Service/V-Eval-Content_Service.API/Controllers/DiagnosticController.cs`
-- `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Infrastructure/Persistence/Seeds/DiagnosticExamSeeder.cs`
 - `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Commands/CreateQuestion/CreateQuestionCommandHandler.cs`, `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Commands/UpdateQuestion/UpdateQuestionCommandHandler.cs`, `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Commands/DeleteQuestion/DeleteQuestionCommandHandler.cs`
 - `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Queries/GetQuestionById/GetQuestionByIdQueryHandler.cs` & `All Services/V-Eval-Content_Service/V-Eval-Content_Service.Application/Questions/Queries/GetQuestionsBySkill/GetQuestionsBySkillQueryHandler.cs`
 
 | Hàm / Endpoint chính | Công dụng cốt lõi |
 | :--- | :--- |
-| `GetDiagnosticTest` (`GET /diagnostic-test`) & `SeedDiagnosticExamAsync` | Cung cấp và khởi tạo tự động bộ đề khảo sát năng lực đầu vào cân bằng 4 miền kiến thức cho học sinh mới. |
-| `CreateQuestion`, `UpdateQuestion`, `DeleteQuestion`, `GetQuestionById`, `GetQuestionsBySkill` | Bộ CQRS Command/Query Handlers quản trị đầy đủ vòng đời câu hỏi trong ngân hàng theo `SkillId` và độ khó Bloom. |
+| `GetDiagnosticTest` (`GET /diagnostic-test`) | Truy xuất bộ đề khảo sát năng lực đầu vào (loại `DIAGNOSTIC`) cân bằng 4 miền kiến thức từ CSDL thực tế (đã loại bỏ hard-code auto-seed). |
+| `CreateQuestion`, `UpdateQuestion`, `DeleteQuestion`, `GetQuestionById`, `GetQuestionsBySkill` | Bộ CQRS Command/Query Handlers quản trị đầy đủ vòng đời câu hỏi trong ngân hàng theo `SkillId`, độ khó Bloom và độ phân hóa IRT (đồng bộ trực tiếp với Studio AI). |
 
 </details>
 
@@ -1685,19 +1639,18 @@ public override async Task<ValidatePermissionResponse> ValidateUserPermission(
 
 - [ ] **Chưa duyệt**
 <details>
-<summary>EmailValidationHelper.cs, ParentLinkingFeatures.cs, UserRepository.cs & DbInitializer.cs</summary>
+<summary>EmailValidationHelper.cs, ParentLinkingFeatures.cs & UserRepository.cs</summary>
 
 **Đường dẫn mã nguồn**:
 - `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Application/Common/Validators/EmailValidationHelper.cs`
 - `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Application/Features/Users/ParentLinking/ParentLinkingFeatures.cs`
 - `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Infrastructure/Persistence/Repositories/UserRepository.cs`
-- `All Services/V-Eval-Identity_Service/V-Eval-Identity_Service.Infrastructure/Persistence/Seeds/DbInitializer.cs`
 
 | File / Hàm chính | Công dụng cốt lõi |
 | :--- | :--- |
 | `EmailValidationHelper` (`ValidateFormatAndRules`, `ValidateEmailComprehensiveAsync`) | Kiểm thực email đa tầng: chuẩn RFC 5322, gợi ý sửa lỗi typo phổ biến (`@mail.com` -> `@gmail.com`) và tra cứu bản ghi DNS MX trực tuyến. |
-| `ParentLinkingFeatures` (`GetStudentParentLinkOverview`, `ConnectParentByCode`, `CreateParentLinkRequest`, `RespondParentLinkRequest`) | Xử lý liên kết 2 chiều Phụ huynh - Học sinh qua Mã học sinh `VE-XXXXXX`, mã PIN 6 số động hoặc duyệt yêu cầu kết nối. |
-| `UserRepository` (`ComputeStudentAccountCode`, `GetByEmailWithRolesAsync`, `AddTeacher/Director/ParentProfileAsync`) & `DbInitializer.SeedAsync` | Truy vấn tổng hợp User + Role + Profile đa vai trò, sinh mã học sinh tất định `VE-XXXXXX` và khởi tạo dữ liệu nền (Roles, Campus, Admin). |
+| `ParentLinkingFeatures` (`GetStudentParentLinkOverview`, `ConnectParentByCode`, `CreateParentLinkRequest`, `RespondParentLinkRequest`) | Xử lý liên kết 2 chiều Phụ huynh - Học sinh qua Mã học sinh `VE-XXXXXX` và duyệt yêu cầu kết nối. |
+| `UserRepository` (`ComputeStudentAccountCode`, `GetByEmailWithRolesAsync`, `AddTeacher/Director/ParentProfileAsync`) | Truy vấn tổng hợp User + Role + Profile đa vai trò và sinh mã học sinh tất định `VE-XXXXXX` (đã loại bỏ `DbInitializer` hard-code seed). |
 
 </details>
 
@@ -1947,54 +1900,63 @@ apiClient.interceptors.response.use(
 
 - [ ] **Chưa duyệt**
 <details>
-<summary>Studio SGK, Trình soạn thảo Học thuật & Phòng thi Giám sát (PedagogicalTextbookStudio, AcademicDocEditor, ProctoredExamRunner, curriculumStorageBridge)</summary>
+<summary>Studio SGK, Kho Đề Thi, AI Sinh Câu Hỏi DB & Trình Soạn Thảo Học Thuật (DirectorTextbookStandardView, TextbookIngestView, DirectorCurriculumStudioEditor, ExamIngestView, ExamBloomAiGeneratorTab, ExamAiQuestionGeneratorModal, examParserUtils)</summary>
 
 **Đường dẫn mã nguồn**:
-- `All Services/V-Eval-Web_Client/src/components/studio/PedagogicalTextbookStudio.jsx`
-- `All Services/V-Eval-Web_Client/src/components/studio/AcademicDocEditor.jsx`
-- `All Services/V-Eval-Web_Client/src/components/exam/ProctoredExamRunner.jsx`
-- `All Services/V-Eval-Web_Client/src/services/curriculumStorageBridge.js`
+- `All Services/V-Eval-Web_Client/src/pages/director/curriculum/DirectorTextbookStandardView.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/director/curriculum/TextbookIngestView.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/director/curriculum/DirectorCurriculumStudioEditor.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/director/curriculum/ExamIngestView.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/director/curriculum/ExamBloomAiGeneratorTab.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/director/curriculum/ExamStudioView.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/director/curriculum/DirectorExamWorkspaceHeader.jsx`
+- `All Services/V-Eval-Web_Client/src/components/modals/ExamAiQuestionGeneratorModal.jsx`
+- `All Services/V-Eval-Web_Client/src/utils/examParserUtils.js` & `All Services/V-Eval-Web_Client/src/utils/examTextRepair.js`
 
 | Component / Module | Công dụng cốt lõi |
 | :--- | :--- |
-| `PedagogicalTextbookStudio.jsx` | Studio SGK 3 tabs chuyên sâu, luyện tập thích ứng theo dạng và gắn cờ câu hỏi nghi vấn. |
-| `AcademicDocEditor.jsx` | Trình soạn thảo học thuật phong cách Word/Excel kèm danh mục 838 mục kiến thức 8 môn học. |
-| `ProctoredExamRunner.jsx` | Phòng thi thử ĐGNL có giám sát (Proctored) chống chuyển tab và đồng bộ kết quả. |
-| `curriculumStorageBridge.js` | Cầu nối lưu trữ dữ liệu vạn năng (Universal Storage Bridge), triệt tiêu stale closure và đồng bộ 2 chiều thời gian thực giữa ngân hàng câu hỏi và giáo trình. |
+| `DirectorTextbookStandardView.jsx` & `TextbookIngestView.jsx` | Chuỗi 3 trang SGK chuẩn GDPT 2018: Tra cứu học liệu, Nạp PDF Vision AI (DPI tối ưu) và mở Studio biên soạn. |
+| `DirectorCurriculumStudioEditor.jsx` | Trình soạn thảo học thuật toàn màn hình (KaTeX, MathLab, bảng/đồ thị, đáp án A–D, độ phân hóa IRT), tái sử dụng cho cả SGK, Đề thi và Ngân hàng câu hỏi DB. |
+| `ExamIngestView.jsx` & `ExamBloomAiGeneratorTab.jsx` | Nạp & bóc tách đề PDF (Phần 1) và AI Sinh câu hỏi 6 mức độ nhận thức lưu trực tiếp vào Ngân hàng DB (`POST /api/content/questions`, `PUT /api/content/questions/{id}` qua Studio) kèm bookmark chú giải. |
+| `ExamAiQuestionGeneratorModal.jsx` & `DirectorExamWorkspaceHeader.jsx` | Popup AI sinh câu hỏi đa mức độ chèn trực tiếp vào đề đang soạn (hỗ trợ phân loại `DIAGNOSTIC`, tự động sinh lời giải AI không rời trang Studio). |
+| `examParserUtils.js` & `examTextRepair.js` | Bộ chuẩn hóa công thức KaTeX, phân tách bảng Markdown 2 tầng & biểu đồ tương tác Recharts, bảo vệ dấu trị tuyệt đối `|x - A|` không bị nhận nhầm thành bảng. |
 
 </details>
 
 - [ ] **Chưa duyệt**
 <details>
-<summary>Cổng Học sinh, Máy tính Casio FX-580 & Điều hướng 5 Vai trò (StudentPortalView, CasioFx580Drawer, App.jsx)</summary>
+<summary>Không gian Học sinh chuẩn Sổ tay, Lộ trình PLAR, Dashboard Quản trị & Ma trận Nhiệt Giảng viên (StudentRoadmapWorkspace, PlarNodeStudioPanel, MistakeNotebookSM2View, AdminDashboard, TeacherHeatmapProView, App.jsx)</summary>
 
 **Đường dẫn mã nguồn**:
-- `All Services/V-Eval-Web_Client/src/components/student/StudentPortalView.jsx`
-- `All Services/V-Eval-Web_Client/src/components/tools/CasioFx580Drawer.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/student/roadmap/StudentRoadmapWorkspace.jsx` & `All Services/V-Eval-Web_Client/src/pages/student/roadmap/PlarNodeStudioPanel.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/student/dashboard/MistakeNotebookSM2View.jsx` & `All Services/V-Eval-Web_Client/src/pages/student/dashboard/LearningAnalyticsView.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/student/curriculum/StudentExamRichContent.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/admin/admin/AdminDashboard.jsx` & `All Services/V-Eval-Web_Client/src/pages/teacher/dashboard/TeacherHeatmapProView.jsx`
 - `All Services/V-Eval-Web_Client/src/App.jsx`
 
 | Component | Công dụng cốt lõi |
 | :--- | :--- |
-| `StudentPortalView.jsx` | Không gian lộ trình học tập cá nhân hóa của học sinh tích hợp tra cứu công thức và mô phỏng thí nghiệm. |
-| `CasioFx580Drawer.jsx` | Ngăn kéo máy tính giả lập Casio FX-580VN X trực tiếp trên màn hình luyện tập STEM. |
-| `App.jsx` | Định nghĩa `ROLE_PORTAL_DEFINITIONS` phân tách 5 cổng vai trò (gồm `ACADEMIC_DIRECTOR`), Segmented Control điều hướng mượt mà và không gian làm việc full-width sát Sidebar. |
+| `StudentRoadmapWorkspace.jsx` & `PlarNodeStudioPanel.jsx` | Không gian học tập phong cách Sổ tay học sinh (nền giấy kem sáng, bảng & biểu đồ tương tác Recharts trong phiếu bài tập và vòng lặp PLAR). |
+| `MistakeNotebookSM2View.jsx` & `LearningAnalyticsView.jsx` | Sổ tay câu sai lặp lại ngắt quãng SM-2 và phân tích tiến bộ học tập theo 4 miền năng lực. |
+| `AdminDashboard.jsx` & `TeacherHeatmapProView.jsx` | Tổng quan Quản trị viên lấy dữ liệu thực (tài khoản, cơ sở, nhật ký hệ thống thực tế) và Ma trận nhiệt năng lực giảng viên tương tác không nhảy trang. |
+| `App.jsx` | Định nghĩa `ROLE_PORTAL_DEFINITIONS` phân tách độc lập 6 cổng vai trò (`STUDENT`, `PARENT`, `TEACHER`, `MANAGER`, `DIRECTOR`, `ADMIN`) theo chuẩn `rolePageIsolation`. |
 
 </details>
 
 - [ ] **Chưa duyệt**
 <details>
-<summary>Thanh toán PayOS VietQR & Liên kết Phụ huynh–Học sinh (TuitionPaymentView, PayOsCheckoutModal, StudentParentLinkCard, ParentDashboardView)</summary>
+<summary>Thanh toán PayOS VietQR & Liên kết Phụ huynh–Học sinh (StudentTuitionPaymentView, PayOsCheckoutModal, StudentParentLinkCard, ParentDashboardView)</summary>
 
 **Đường dẫn mã nguồn**:
-- `All Services/V-Eval-Web_Client/src/components/payment/TuitionPaymentView.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/student/payment/StudentTuitionPaymentView.jsx`
 - `All Services/V-Eval-Web_Client/src/components/modals/PayOsCheckoutModal.jsx`
-- `All Services/V-Eval-Web_Client/src/components/dashboard/StudentParentLinkCard.jsx`
-- `All Services/V-Eval-Web_Client/src/components/dashboard/ParentDashboardView.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/student/dashboard/StudentParentLinkCard.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/parent/dashboard/ParentDashboardView.jsx`
 
 | Component | Công dụng cốt lõi |
 | :--- | :--- |
-| `TuitionPaymentView.jsx` & `PayOsCheckoutModal.jsx` | Màn hình học phí 3 gói ĐGNL thực từ DB, thanh toán VietQR PayOS polling tự động 3s, biên lai và hiệu ứng mở khóa chặng 1 PLAR. |
-| `StudentParentLinkCard.jsx` & `ParentDashboardView.jsx` | Trung tâm liên kết Phụ huynh–Học sinh 3 phương thức (Mã `VE-XXXXXX`, PIN 6 số động, Link mời 1-Click + QR Code) và duyệt yêu cầu 2 chiều. |
+| `StudentTuitionPaymentView.jsx` & `PayOsCheckoutModal.jsx` | Màn hình học phí 3 gói ĐGNL thực từ DB, thanh toán VietQR PayOS polling tự động 3s, biên lai và hiệu ứng mở khóa chặng 1 PLAR. |
+| `StudentParentLinkCard.jsx` & `ParentDashboardView.jsx` | Trung tâm liên kết Phụ huynh–Học sinh qua Mã học sinh `VE-XXXXXX` và duyệt yêu cầu kết nối 2 chiều. |
 
 </details>
 
@@ -2003,7 +1965,7 @@ apiClient.interceptors.response.use(
 <summary>Quản trị Tài khoản Soft Delete, Quên mật khẩu OTP 6 ô & Kiểm thực Email DNS MX (AccountProvisioningView, ForgotPasswordModal, emailValidator)</summary>
 
 **Đường dẫn mã nguồn**:
-- `All Services/V-Eval-Web_Client/src/components/admin/AccountProvisioningView.jsx`
+- `All Services/V-Eval-Web_Client/src/pages/admin/admin/AdminAccountProvisioningView.jsx`
 - `All Services/V-Eval-Web_Client/src/components/auth/ForgotPasswordModal.jsx`
 - `All Services/V-Eval-Web_Client/src/utils/emailValidator.js`
 
