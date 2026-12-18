@@ -955,7 +955,7 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 
 </details>
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
 <summary>DiagnosticController.cs & Bộ CQRS Questions</summary>
 
@@ -976,7 +976,7 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
 
 ## 3. PHÂN HỆ V-EVAL PRACTICE SERVICE (CORE FLOW 2 & GRADING)
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
 <summary>ClassMicroClusterer.cs</summary>
 
@@ -1023,7 +1023,7 @@ public List<MicroGroupResult> Partition(List<StudentSkillProfileItem> students, 
 
 </details>
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
 <summary>SubmitDiagnosticCommandHandler.cs</summary>
 
@@ -1073,7 +1073,7 @@ public async Task<Result<DiagnosticSubmissionResponseDto>> Handle(SubmitDiagnost
 
 </details>
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
 <summary>AssignGroupWorksheetCommandHandler.cs</summary>
 
@@ -1109,7 +1109,7 @@ public async Task<Result<bool>> Handle(AssignGroupWorksheetCommand request, Canc
 
 </details>
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
 <summary>MistakeNotebook.cs</summary>
 
@@ -1150,7 +1150,7 @@ public class MistakeNotebook
 
 </details>
 
-- [ ] **Chưa duyệt**
+- [x] **Đã duyệt**
 <details>
 <summary>BktEngineTests.cs</summary>
 
